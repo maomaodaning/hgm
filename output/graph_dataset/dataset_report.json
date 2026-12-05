@@ -1,0 +1,87 @@
+{
+  "source": "CJKVI-IDS",
+  "input_file": "data\\cjkvi\\characters.jsonl",
+  "output_dir": "output\\graph_dataset",
+  "runtime": {
+    "python": "3.15.2",
+    "pytorch_geometric_export": "saved"
+  },
+  "counts": {
+    "input_characters": 88889,
+    "input_alternatives": 92512,
+    "parsed_alternatives": 92511,
+    "skipped_non_parsed_alternatives": 1,
+    "characters_with_at_least_one_graph": 88889,
+    "graphs_created": 92511,
+    "component_vocab_size_including_unk": 9939,
+    "operator_vocab_size_including_unk": 13
+  },
+  "alternatives_per_character_distribution": {
+    "1": 85388,
+    "2": 3388,
+    "3": 106,
+    "4": 6,
+    "5": 1
+  },
+  "graph_statistics": {
+    "node_type_counts": {
+      "component": 204163,
+      "operator": 107095
+    },
+    "relation_edge_counts": {
+      "bottom": 30948,
+      "inside": 10620,
+      "left": 63760,
+      "middle": 4557,
+      "overlay_1": 1767,
+      "overlay_2": 1767,
+      "right": 63760,
+      "surround": 686,
+      "surround_bottom": 257,
+      "surround_left": 322,
+      "surround_lower_left": 3566,
+      "surround_top": 1224,
+      "surround_upper_left": 3717,
+      "surround_upper_right": 848,
+      "top": 30948
+    },
+    "node_depth_counts": {
+      "0": 92511,
+      "1": 186882,
+      "2": 25022,
+      "3": 5706,
+      "4": 1008,
+      "5": 125,
+      "6": 4
+    },
+    "nodes_per_graph": {
+      "min": 1,
+      "max": 20,
+      "mean": 3.3646
+    },
+    "edges_per_graph": {
+      "min": 0,
+      "max": 19,
+      "mean": 2.3646
+    }
+  },
+  "validation": {
+    "all_graph_ids_unique": true,
+    "all_graphs_have_nodes": true,
+    "all_edge_indices_in_range": true,
+    "all_edges_originate_at_operators": true,
+    "all_component_nodes_are_leaves": true,
+    "all_checks_passed": true
+  },
+  "errors": [
+    {
+      "line": 71711,
+      "character": "𪫉",
+      "unicode": "U+2AAC9",
+      "alternative_index": 1,
+      "raw": "⿰彦彡[O]\"",
+      "status": "error",
+      "error": "Unexpected trailing content: '[O]\"'"
+    }
+  ]
+}
