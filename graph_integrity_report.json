@@ -1,0 +1,9 @@
+{
+  "graph_count": 92511,
+  "root_distribution": {
+    "1": 92511
+  },
+  "reverse_edge_pairs_checked": 2775330,
+  "errors_count": 0,
+  "errors_sample": []
+}
