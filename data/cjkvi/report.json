@@ -1,0 +1,27 @@
+{
+  "source": "https://raw.githubusercontent.com/cjkvi/cjkvi-ids/master/ids.txt",
+  "source_file": "data\\cjkvi\\ids.txt",
+  "statistics": {
+    "total_lines": 88939,
+    "comment_or_empty_lines": 2,
+    "excluded_non_han": 48,
+    "han_characters": 88889,
+    "parsed_alternatives": 92511,
+    "character_status_parsed": 88888,
+    "failed_alternatives": 1,
+    "character_status_partial_or_error": 1
+  },
+  "alternative_statistics": {
+    "total": 92512,
+    "parsed": 92511,
+    "failed": 1
+  },
+  "errors": [
+    {
+      "line": 71761,
+      "character": "𪫉",
+      "ids": "⿰彦彡[O]\"",
+      "error": "Unexpected trailing content: '[O]\"'"
+    }
+  ]
+}
