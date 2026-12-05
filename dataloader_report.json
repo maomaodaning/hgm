@@ -1,0 +1,152 @@
+{
+  "single_node_only": {
+    "input_graphs": 32,
+    "batches_checked": 1,
+    "errors_count": 0,
+    "errors_sample": [],
+    "batch_details": [
+      {
+        "num_graphs": 32,
+        "node_counts": {
+          "component": 32,
+          "operator": 0
+        },
+        "edge_types": 60,
+        "root_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "mixed": {
+    "input_graphs": 32,
+    "batches_checked": 1,
+    "errors_count": 0,
+    "errors_sample": [],
+    "batch_details": [
+      {
+        "num_graphs": 32,
+        "node_counts": {
+          "component": 50,
+          "operator": 18
+        },
+        "edge_types": 60,
+        "root_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "ordinary": {
+    "input_graphs": 32,
+    "batches_checked": 1,
+    "errors_count": 0,
+    "errors_sample": [],
+    "batch_details": [
+      {
+        "num_graphs": 32,
+        "node_counts": {
+          "component": 70,
+          "operator": 37
+        },
+        "edge_types": 60,
+        "root_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}
