@@ -1,0 +1,13 @@
+{
+  "input_graphs": 92511,
+  "processed_graphs": 92511,
+  "batch_size": 128,
+  "batches_processed": 723,
+  "nodes_processed": 311258,
+  "edges_processed_including_reverse": 437494,
+  "cross_graph_edges": 0,
+  "reverse_relation_checks": 10580,
+  "batches_with_root_errors": 0,
+  "errors_count": 0,
+  "errors_sample": []
+}
