@@ -3,3 +3,4 @@ output/graph_dataset/graphs.jsonl
 output/graph_dataset/metadata.json
 .env
 .vscode
+data/definitions.json
