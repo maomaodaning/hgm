@@ -1,3 +1,5 @@
 output/graph_dataset/graphs.pt
 output/graph_dataset/graphs.jsonl
 output/graph_dataset/metadata.json
+.env
+.vscode
