@@ -13,4 +13,4 @@ output/semantic_dataset/train.pt
 output/semantic_dataset/val.pt
 best_model.pt
 venv/
-src/__pycache__/graph_builder.cpython-315.pyc
+__pycache__/model.cpython-312.pyc
