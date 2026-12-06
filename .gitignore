@@ -4,3 +4,4 @@ output/graph_dataset/metadata.json
 .env
 .vscode
 data/definitions.json
+proj.ipynb
