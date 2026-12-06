@@ -35,25 +35,29 @@ class HeteroIDSModel(torch.nn.Module):
     def forward(self, x_dict, edge_index_dict, batch_dict):
         # Применяем эмбеддинги
         x_dict = {
-            'component': self.comp_emb(x_dict['component']),
-            'operator': self.op_emb(x_dict['operator'])
+            'component': self.comp_emb(x_dict['component'].squeeze()),
+            'operator': self.op_emb(x_dict['operator'].squeeze())
         }
         
-        # GNN слои (передаем информацию по ребрам)
+        # GNN слои
         x_dict = self.conv1(x_dict, edge_index_dict)
         x_dict = {key: F.relu(x) for key, x in x_dict.items()}
-        
         x_dict = self.conv2(x_dict, edge_index_dict)
         
-        # Global Pooling: собираем признаки всех узлов в один вектор для каждого графа
-        # У нас два типа узлов, поэтому мы усредняем их и складываем
+        # Безопасный Global Pooling
+        # Узнаем, сколько всего графов в текущем батче
+        num_graphs = batch_dict['component'].max().item() + 1
+        
+        # Создаем нулевые векторы для обоих типов
+        graph_emb = torch.zeros(num_graphs, self.comp_emb.embedding_dim, device=x_dict['component'].device)
+        
+        # Добавляем усредненные признаки компонентов
         comp_pool = global_mean_pool(x_dict['component'], batch_dict['component'])
-        op_pool = global_mean_pool(x_dict['operator'], batch_dict['operator'])
+        graph_emb[:comp_pool.size(0)] += comp_pool
         
-        # Если в графе нет операторов (одиночный компонент), op_pool будет нулевым. 
-        # Поэтому просто складываем.
-        graph_emb = comp_pool + op_pool
-        
-        # Классификация
-        out = self.classifier(graph_emb)
-        return out
+        # Добавляем усредненные признаки операторов (если они есть)
+        if x_dict['operator'].size(0) > 0:
+            op_pool = global_mean_pool(x_dict['operator'], batch_dict['operator'])
+            graph_emb[:op_pool.size(0)] += op_pool
+            
+        return self.classifier(graph_emb)
