@@ -11,3 +11,4 @@ data/semantic_labels.json
 output/semantic_dataset/test.pt
 output/semantic_dataset/train.pt
 output/semantic_dataset/val.pt
+data/best_model.pt
