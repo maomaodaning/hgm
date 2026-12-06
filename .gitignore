@@ -5,6 +5,7 @@ output/graph_dataset/metadata.json
 .vscode
 data/definitions.json
 proj.ipynb
+train.ipynb
 data/labeling_cache_hf.json
 data/semantic_labels.json
 output/semantic_dataset/test.pt
