@@ -33,10 +33,12 @@ class HeteroIDSModel(torch.nn.Module):
         )
 
     def forward(self, x_dict, edge_index_dict, batch_dict):
-        # Применяем эмбеддинги
+        # Применяем эмбеддинги. 
+        # .view(-1) гарантирует, что тензор будет 1D (даже если в нем 1 элемент),
+        # а unsqueeze не нужен, так как Embedding сам вернет 2D.
         x_dict = {
-            'component': self.comp_emb(x_dict['component'].squeeze()),
-            'operator': self.op_emb(x_dict['operator'].squeeze())
+            'component': self.comp_emb(x_dict['component'].view(-1)),
+            'operator': self.op_emb(x_dict['operator'].view(-1))
         }
         
         # GNN слои
@@ -45,17 +47,12 @@ class HeteroIDSModel(torch.nn.Module):
         x_dict = self.conv2(x_dict, edge_index_dict)
         
         # Безопасный Global Pooling
-        # Узнаем, сколько всего графов в текущем батче
         num_graphs = batch_dict['component'].max().item() + 1
-        
-        # Создаем нулевые векторы для обоих типов
         graph_emb = torch.zeros(num_graphs, self.comp_emb.embedding_dim, device=x_dict['component'].device)
         
-        # Добавляем усредненные признаки компонентов
         comp_pool = global_mean_pool(x_dict['component'], batch_dict['component'])
         graph_emb[:comp_pool.size(0)] += comp_pool
         
-        # Добавляем усредненные признаки операторов (если они есть)
         if x_dict['operator'].size(0) > 0:
             op_pool = global_mean_pool(x_dict['operator'], batch_dict['operator'])
             graph_emb[:op_pool.size(0)] += op_pool
