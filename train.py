@@ -65,8 +65,8 @@ def main():
     # vocab.json лежит в output/graph_dataset/
     with open("output/graph_dataset/vocab.json", "r", encoding="utf-8") as f:
         vocab = json.load(f)
-    num_components = len(vocab["component"])
-    num_operators = len(vocab["operator"])
+    num_components = len(vocab["component_vocab"])
+    num_operators = len(vocab["operator_vocab"])
     
     print(f"Устройство: {DEVICE}")
     print(f"Узлов component: {num_components}, Узлов operator: {num_operators}")
