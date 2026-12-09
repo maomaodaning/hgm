@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "seed": 42,
+  "num_classes": 20,
+  "counts": {
+    "input_graphs": 92511,
+    "metadata_records": 92511,
+    "semantic_label_records": 23310,
+    "valid_graphs": 24839,
+    "skipped_graphs_without_labels": 67672,
+    "unique_characters": 22780,
+    "labels_without_graphs": 530,
+    "graph_characters_without_labels": 66109
+  },
+  "splits": {
+    "train": {
+      "characters": 18224,
+      "graphs": 19908
+    },
+    "validation": {
+      "characters": 2278,
+      "graphs": 2472
+    },
+    "test": {
+      "characters": 2278,
+      "graphs": 2459
+    }
+  },
+  "class_support": {
+    "0": 3314,
+    "1": 1267,
+    "2": 623,
+    "3": 1568,
+    "4": 3314,
+    "5": 1217,
+    "6": 1906,
+    "7": 4872,
+    "8": 2792,
+    "9": 2153,
+    "10": 1410,
+    "11": 993,
+    "12": 772,
+    "13": 1567,
+    "14": 1720,
+    "15": 3682,
+    "16": 798,
+    "17": 6598,
+    "18": 1148,
+    "19": 8056
+  },
+  "validation": {
+    "graph_ids_unique": true,
+    "graph_metadata_ids_match": true,
+    "graph_character_ids_match_metadata": true,
+    "all_valid_graphs_have_labels": true,
+    "no_character_overlap": true,
+    "all_alternatives_stay_in_one_split": true
+  }
+}
