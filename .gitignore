@@ -12,5 +12,6 @@ output/semantic_dataset/test.pt
 output/semantic_dataset/train.pt
 output/semantic_dataset/val.pt
 best_model.pt
+best_model_old.pt
 venv/
 __pycache__/model.cpython-312.pyc
