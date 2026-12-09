@@ -1,0 +1,12 @@
+{
+  "experiment": "E1_untyped_spatial_relations",
+  "best_epoch": 9,
+  "best_validation_macro_f1": 0.35054229300853174,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.2759281098842621,
+  "macro_f1": 0.3592103625303566,
+  "micro_f1": 0.43186107965269915,
+  "macro_precision": 0.33046295590663677,
+  "macro_recall": 0.43685344086937244
+}
