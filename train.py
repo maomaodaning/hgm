@@ -20,7 +20,6 @@ from model import HeteroIDSModel
 
 DATA_DIR = Path("output/semantic_dataset")
 VOCAB_PATH = Path("output/graph_dataset/vocab.json")
-CHECKPOINT_PATH = DATA_DIR / "best_model.pt"
 
 BATCH_SIZE = 64
 HIDDEN_DIM = 128
@@ -28,7 +27,10 @@ NUM_CLASSES = 20
 
 EPOCHS = 30
 LR = 0.001
-SEED = 42
+SEED = 7
+
+RUN_DIR = DATA_DIR / "runs" / f"E0_typed_seed{SEED}"
+CHECKPOINT_PATH = RUN_DIR / "best_model.pt"
 
 THRESHOLDS = np.arange(0.10, 0.91, 0.05)
 
@@ -310,7 +312,7 @@ def calculate_character_loss(logits, labels):
 
 def main():
     set_seed(SEED)
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
 
     train_data, train_loader, val_loader, test_loader = load_data()
 
@@ -447,8 +449,8 @@ def main():
         **test_metrics,
     }
 
-    with (DATA_DIR / "training_report.json").open(
-        "w", encoding="utf-8"
+    with (RUN_DIR / "training_report.json").open(
+    "w", encoding="utf-8"
     ) as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
 
