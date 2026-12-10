@@ -64,19 +64,13 @@ def set_seed(seed):
 # Operator removal / graph projection
 # ============================================================
 
+
 def remove_operators(graph):
     """
     Project the heterogeneous IDS tree onto component nodes.
 
-    For every operator:
-      1. Find its immediate child branches.
-      2. Recursively collect component leaves in each branch.
-      3. Connect leaves belonging to different branches.
-
-    Result:
-      - component nodes only;
-      - bidirectional component-component edges;
-      - no operator nodes or operator identities.
+    Components from different immediate branches of the same
+    operator are connected by bidirectional edges.
     """
 
     num_components = graph["component"].num_nodes
@@ -85,14 +79,17 @@ def remove_operators(graph):
     if num_components <= 0:
         raise ValueError("Graph has no component nodes.")
 
-    children = [
-        []
-        for _ in range(num_operators)
-    ]
+    children = {
+        ("component", i): []
+        for i in range(num_components)
+    }
 
-    # Use forward edges only.
-    # Reverse edges have source_type == "component"
-    # and are deliberately ignored.
+    children.update({
+        ("operator", i): []
+        for i in range(num_operators)
+    })
+
+    # Build adjacency using forward edges only.
     for edge_type, edge_index in graph.edge_index_dict.items():
 
         source_type, _, target_type = edge_type
@@ -100,54 +97,37 @@ def remove_operators(graph):
         if source_type != "operator":
             continue
 
+        if target_type not in ("component", "operator"):
+            raise ValueError(
+                f"Unexpected target node type: {target_type}"
+            )
+
         for source, target in edge_index.t().tolist():
 
-            if not (0 <= source < num_operators):
-                raise ValueError("Invalid operator source index.")
+            source_node = ("operator", source)
+            target_node = (target_type, target)
 
-            if target_type == "component":
-                if not (0 <= target < num_components):
-                    raise ValueError("Invalid component target index.")
-
-            elif target_type == "operator":
-                if not (0 <= target < num_operators):
-                    raise ValueError("Invalid operator target index.")
-
-            else:
+            if source_node not in children:
                 raise ValueError(
-                    f"Unexpected target node type: {target_type}"
+                    f"Invalid operator index: {source}"
                 )
 
-            children[source].append(
-                (target_type, target)
-            )
-
-    @lru_cache(maxsize=None)
-    def collect_components(node_type, node_index):
-
-        if node_type == "component":
-            return frozenset([node_index])
-
-        result = set()
-
-        for child_type, child_index in children[node_index]:
-
-            result.update(
-                collect_components(
-                    child_type,
-                    child_index,
+            if target_node not in children:
+                raise ValueError(
+                    f"Invalid target node: {target_node}"
                 )
-            )
 
-        return frozenset(result)
+            children[source_node].append(target_node)
 
-    # Validate that the root covers every component.
+    # Determine the unique root.
     component_roots = (
-        graph["component"].is_root.nonzero(as_tuple=True)[0].tolist()
+        graph["component"].is_root
+        .nonzero(as_tuple=True)[0].tolist()
     )
 
     operator_roots = (
-        graph["operator"].is_root.nonzero(as_tuple=True)[0].tolist()
+        graph["operator"].is_root
+        .nonzero(as_tuple=True)[0].tolist()
     )
 
     roots = (
@@ -157,34 +137,104 @@ def remove_operators(graph):
 
     if len(roots) != 1:
         raise ValueError(
-            f"Expected exactly one root, got {len(roots)}."
+            f"Expected exactly one root, got {len(roots)}"
         )
 
-    root_type, root_index = roots[0]
+    root = roots[0]
 
-    root_components = collect_components(
-        root_type,
-        root_index,
-    )
+    # Iterative DFS avoids Python recursion limits.
+    # State 0 = unseen, 1 = visiting, 2 = completed.
+    state = {
+        node: 0
+        for node in children
+    }
+
+    component_sets = {}
+    stack = [(root, False)]
+
+    while stack:
+
+        node, exiting = stack.pop()
+
+        if exiting:
+
+            descendants = set()
+
+            for child in children[node]:
+
+                if child not in component_sets:
+                    raise ValueError(
+                        f"Child was not processed: {child}"
+                    )
+
+                descendants.update(component_sets[child])
+
+            if node[0] == "component":
+                descendants.add(node[1])
+
+            component_sets[node] = frozenset(descendants)
+            state[node] = 2
+            continue
+
+        if state[node] == 1:
+            raise ValueError(
+                f"Cycle detected at node {node}"
+            )
+
+        if state[node] == 2:
+            raise ValueError(
+                f"Node has multiple parents or is revisited: {node}"
+            )
+
+        state[node] = 1
+        stack.append((node, True))
+
+        for child in reversed(children[node]):
+
+            if state[child] == 1:
+                raise ValueError(
+                    f"Cycle detected: {node} -> {child}"
+                )
+
+            if state[child] == 2:
+                raise ValueError(
+                    f"Node has multiple parents: {child}"
+                )
+
+            stack.append((child, False))
+
+    # Every node must belong to the rooted tree.
+    unvisited = [
+        node
+        for node, node_state in state.items()
+        if node_state != 2
+    ]
+
+    if unvisited:
+        raise ValueError(
+            f"Unreachable nodes detected: {unvisited[:10]}"
+        )
 
     expected_components = frozenset(
         range(num_components)
     )
 
-    if root_components != expected_components:
+    if component_sets[root] != expected_components:
         raise ValueError(
             "Root does not cover all component nodes."
         )
 
+    # Project each operator's immediate branches
+    # onto their component leaves.
     edge_pairs = set()
 
-    # Each operator creates connections between
-    # components belonging to different immediate branches.
     for operator_index in range(num_operators):
 
+        operator_node = ("operator", operator_index)
+
         branches = [
-            collect_components(child_type, child_index)
-            for child_type, child_index in children[operator_index]
+            component_sets[child]
+            for child in children[operator_node]
         ]
 
         if len(branches) not in (2, 3):
@@ -208,8 +258,7 @@ def remove_operators(graph):
 
                         if source == target:
                             raise ValueError(
-                                "A component appears in multiple "
-                                "branches of the same operator."
+                                "Component appears in multiple branches."
                             )
 
                         edge_pairs.add((source, target))
@@ -236,7 +285,6 @@ def remove_operators(graph):
         y=graph.y.clone(),
     )
 
-    # Preserve graph identity for character-level aggregation.
     data.graph_id = graph.graph_id
     data.character_id = graph.character_id
 
@@ -853,6 +901,13 @@ def main():
         val_loader,
         test_loader,
     ) = load_data()
+
+    print("Transformation audit passed.")
+    print(json.dumps(
+        json.load(open(TRANSFORM_REPORT_PATH, encoding="utf-8")),
+        ensure_ascii=False,
+        indent=2,
+    ))
 
     train_char_counts = Counter(
         graph.character_id
