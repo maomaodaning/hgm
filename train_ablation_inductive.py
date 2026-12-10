@@ -734,7 +734,7 @@ def main():
             indent=2,
         )
 
-    print("\nFinal E1 test results:")
+    print("\nFinal E3 test results:")
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
 
