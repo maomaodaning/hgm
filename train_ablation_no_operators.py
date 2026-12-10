@@ -33,7 +33,7 @@ NUM_CLASSES = 20
 
 EPOCHS = 30
 LR = 0.001
-SEED = 42
+SEED = 21
 
 RUN_DIR = DATA_DIR / "runs" / f"E2_no_operators_seed{SEED}"
 CHECKPOINT_PATH = RUN_DIR / "best_model.pt"
@@ -907,12 +907,12 @@ def main():
         test_loader,
     ) = load_data()
 
-    print("Transformation audit passed.")
-    print(json.dumps(
-        json.load(open(TRANSFORM_REPORT_PATH, encoding="utf-8")),
-        ensure_ascii=False,
-        indent=2,
-    ))
+    # print("Transformation audit passed.")
+    # print(json.dumps(
+    #     json.load(open(TRANSFORM_REPORT_PATH, encoding="utf-8")),
+    #     ensure_ascii=False,
+    #     indent=2,
+    # ))
 
     train_char_counts = Counter(
         graph.character_id
@@ -940,9 +940,6 @@ def main():
     )
 
     best_val_f1 = float("-inf")
-
-    ###
-    return
 
     # --------------------------------------------------------
     # Training loop

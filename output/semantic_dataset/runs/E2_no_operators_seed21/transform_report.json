@@ -1,0 +1,93 @@
+{
+  "experiment": "E2_no_operators",
+  "transformation": "component-only projection with bidirectional cross-branch connections",
+  "splits": {
+    "train": {
+      "graphs": 19908,
+      "component_nodes": {
+        "total": 41166,
+        "min": 1,
+        "max": 7,
+        "mean": 2.0678
+      },
+      "directed_edges": {
+        "total": 46822,
+        "min": 0,
+        "max": 42,
+        "mean": 2.3519
+      },
+      "isolated_nodes": {
+        "total": 211,
+        "graphs_with_isolated_nodes": 211
+      },
+      "connected_components": {
+        "max": 1,
+        "graphs_with_multiple_components": 0
+      },
+      "validation": {
+        "identity_preserved": true,
+        "labels_preserved": true,
+        "edges_bidirectional": true,
+        "root_covers_all_components": true
+      }
+    },
+    "validation": {
+      "graphs": 2472,
+      "component_nodes": {
+        "total": 5112,
+        "min": 1,
+        "max": 6,
+        "mean": 2.068
+      },
+      "directed_edges": {
+        "total": 5782,
+        "min": 0,
+        "max": 30,
+        "mean": 2.339
+      },
+      "isolated_nodes": {
+        "total": 21,
+        "graphs_with_isolated_nodes": 21
+      },
+      "connected_components": {
+        "max": 1,
+        "graphs_with_multiple_components": 0
+      },
+      "validation": {
+        "identity_preserved": true,
+        "labels_preserved": true,
+        "edges_bidirectional": true,
+        "root_covers_all_components": true
+      }
+    },
+    "test": {
+      "graphs": 2459,
+      "component_nodes": {
+        "total": 5089,
+        "min": 1,
+        "max": 6,
+        "mean": 2.0695
+      },
+      "directed_edges": {
+        "total": 5820,
+        "min": 0,
+        "max": 30,
+        "mean": 2.3668
+      },
+      "isolated_nodes": {
+        "total": 30,
+        "graphs_with_isolated_nodes": 30
+      },
+      "connected_components": {
+        "max": 1,
+        "graphs_with_multiple_components": 0
+      },
+      "validation": {
+        "identity_preserved": true,
+        "labels_preserved": true,
+        "edges_bidirectional": true,
+        "root_covers_all_components": true
+      }
+    }
+  }
+}
