@@ -25,16 +25,17 @@ from torch_geometric.nn import HeteroConv, SAGEConv, global_mean_pool
 DATA_DIR = Path("output/semantic_dataset")
 VOCAB_PATH = Path("output/graph_dataset/vocab.json")
 
-CHECKPOINT_PATH = DATA_DIR / "ablation_untyped_best_model.pt"
-REPORT_PATH = DATA_DIR / "ablation_untyped_report.json"
-
 BATCH_SIZE = 64
 HIDDEN_DIM = 128
 NUM_CLASSES = 20
 
 EPOCHS = 30
 LR = 0.001
-SEED = 42
+SEED = 7
+
+RUN_DIR = DATA_DIR / "runs" / f"E1_untyped_seed{SEED}"
+CHECKPOINT_PATH = RUN_DIR / "best_model.pt"
+REPORT_PATH = RUN_DIR / "training_report.json"
 
 THRESHOLDS = np.arange(0.10, 0.91, 0.05)
 
@@ -553,6 +554,8 @@ def calculate_character_loss(logits, labels):
 def main():
 
     set_seed(SEED)
+    
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"Device: {DEVICE}")
     print("Loading datasets...")
