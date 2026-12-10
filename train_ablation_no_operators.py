@@ -92,9 +92,14 @@ def remove_operators(graph):
     # Build adjacency using forward edges only.
     for edge_type, edge_index in graph.edge_index_dict.items():
 
-        source_type, _, target_type = edge_type
+        source_type, relation, target_type = edge_type
 
+        # Use only forward edges.
+        # Reverse relations must not be added to the tree adjacency.
         if source_type != "operator":
+            continue
+
+        if relation.startswith("rev_"):
             continue
 
         if target_type not in ("component", "operator"):
@@ -935,6 +940,9 @@ def main():
     )
 
     best_val_f1 = float("-inf")
+
+    ###
+    return
 
     # --------------------------------------------------------
     # Training loop
