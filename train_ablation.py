@@ -31,7 +31,7 @@ NUM_CLASSES = 20
 
 EPOCHS = 30
 LR = 0.001
-SEED = 7
+SEED = 21
 
 RUN_DIR = DATA_DIR / "runs" / f"E1_untyped_seed{SEED}"
 CHECKPOINT_PATH = RUN_DIR / "best_model.pt"
@@ -554,7 +554,7 @@ def calculate_character_loss(logits, labels):
 def main():
 
     set_seed(SEED)
-    
+
     RUN_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"Device: {DEVICE}")
