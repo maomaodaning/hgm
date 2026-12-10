@@ -31,7 +31,7 @@ NUM_CLASSES = 20
 
 EPOCHS = 30
 LR = 0.001
-SEED = 42
+SEED = 21
 
 RUN_DIR = DATA_DIR / "runs" / f"E3_train_only_vocab_seed{SEED}"
 CHECKPOINT_PATH = RUN_DIR / "best_model.pt"

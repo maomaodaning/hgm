@@ -1,0 +1,12 @@
+{
+  "experiment": "E3_train_only_vocabulary",
+  "best_epoch": 9,
+  "best_validation_macro_f1": 0.3517365843058852,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.2758362889289856,
+  "macro_f1": 0.3564422071716688,
+  "micro_f1": 0.43460925039872406,
+  "macro_precision": 0.3367987145555074,
+  "macro_recall": 0.4207793365161958
+}
