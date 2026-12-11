@@ -192,15 +192,13 @@ class UntypedHeteroIDSModel(nn.Module):
             x_dict = conv(
             x_dict,
             edge_index_dict,
-        )
+            )
 
-        # Сохраняем исходную схему E1:
-        # ReLU между слоями, но не после последнего.
-        if layer_index < len(self.convs) - 1:
-            x_dict = {
+            if layer_index < len(self.convs) - 1:
+                x_dict = {
                 key: F.relu(value)
                 for key, value in x_dict.items()
-            }
+                }
 
         graph_emb = torch.zeros(
             num_graphs,
