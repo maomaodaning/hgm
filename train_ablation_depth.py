@@ -32,7 +32,7 @@ NUM_CLASSES = 20
 EPOCHS = 30
 LR = 0.001
 
-DEPTH = 3  # 1 - 3
+DEPTH = 1  # 1 - 3
 SEED = 42
 
 RUN_DIR = DATA_DIR / "runs" / (
