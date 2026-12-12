@@ -1,0 +1,304 @@
+{
+  "experiment": "E7_alternative_aggregation",
+  "seeds": [
+    42,
+    7,
+    21
+  ],
+  "num_seeds": 3,
+  "methods": {
+    "mean_logits": {
+      "macro_f1": {
+        "mean": 0.3614496994389982,
+        "std": 0.004592326322675686,
+        "values": [
+          0.3640909940953974,
+          0.3561469505353113,
+          0.36411115368628566
+        ]
+      },
+      "micro_f1": {
+        "mean": 0.42924971924246275,
+        "std": 0.007568100434618812,
+        "values": [
+          0.43782070630848174,
+          0.4264406334187529,
+          0.4234878180001537
+        ]
+      },
+      "macro_precision": {
+        "mean": 0.3267340881935405,
+        "std": 0.015973629048245636,
+        "values": [
+          0.3446203185805916,
+          0.3138898325415139,
+          0.3216921134585159
+        ]
+      },
+      "macro_recall": {
+        "mean": 0.46007295245526714,
+        "std": 0.02172587212155997,
+        "values": [
+          0.4465796495015499,
+          0.4851352147871254,
+          0.44850399307712613
+        ]
+      },
+      "loss": {
+        "mean": 0.2791210412979126,
+        "std": 0.015225999405043376,
+        "values": [
+          0.27031686902046204,
+          0.27034375071525574,
+          0.29670250415802
+        ]
+      },
+      "selected_threshold": {
+        "values": [
+          0.20000000000000004,
+          0.15000000000000002,
+          0.20000000000000004
+        ],
+        "mean": 0.18333333333333338
+      },
+      "validation_macro_f1": {
+        "mean": 0.35139855153251803,
+        "std": 0.002886120718297108,
+        "values": [
+          0.35207409651429983,
+          0.34823457628284005,
+          0.3538869818004143
+        ]
+      }
+    },
+    "mean_probs": {
+      "macro_f1": {
+        "mean": 0.3614539554440941,
+        "std": 0.004733561263636499,
+        "values": [
+          0.36474385521454095,
+          0.3560289233028992,
+          0.3635890878148421
+        ]
+      },
+      "micro_f1": {
+        "mean": 0.4291146034744473,
+        "std": 0.008090534481828424,
+        "values": [
+          0.43824460865631126,
+          0.4262639527248851,
+          0.4228352490421456
+        ]
+      },
+      "macro_precision": {
+        "mean": 0.3263860015683217,
+        "std": 0.016541422316576772,
+        "values": [
+          0.3450870773056226,
+          0.31367079774951423,
+          0.32040012964982834
+        ]
+      },
+      "macro_recall": {
+        "mean": 0.46075816698618083,
+        "std": 0.021330705004930887,
+        "values": [
+          0.4475733369719692,
+          0.4853677729266603,
+          0.44933339105991293
+        ]
+      },
+      "loss": {
+        "mean": 0.2790086269378662,
+        "std": 0.015005818992567185,
+        "values": [
+          0.2703305780887604,
+          0.27035945653915405,
+          0.2963358461856842
+        ]
+      },
+      "selected_threshold": {
+        "values": [
+          0.20000000000000004,
+          0.15000000000000002,
+          0.20000000000000004
+        ],
+        "mean": 0.18333333333333338
+      },
+      "validation_macro_f1": {
+        "mean": 0.35132000305663197,
+        "std": 0.002625886080225549,
+        "values": [
+          0.3520488382550982,
+          0.3484066882161532,
+          0.3535044826986446
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "macro_f1_difference_mean_probs_minus_mean_logits": 4.256005095903959e-06,
+    "interpretation_note": "Positive values favor mean_probs; negative values favor mean_logits. Results are descriptive across three seeds."
+  },
+  "seed_results": [
+    {
+      "experiment": "E7_alternative_aggregation",
+      "seed": 42,
+      "source_checkpoint": "output/semantic_dataset/runs/E6_none_seed42/best_model.pt",
+      "source_checkpoint_epoch": 7,
+      "source_checkpoint_validation_macro_f1": 0.35207409651429983,
+      "validation": {
+        "graphs": 2472,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0851624231782264,
+        "max_alternatives_per_character": 3
+      },
+      "test": {
+        "graphs": 2459,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0794556628621599,
+        "max_alternatives_per_character": 3
+      },
+      "methods": {
+        "mean_logits": {
+          "selected_threshold": 0.20000000000000004,
+          "validation": {
+            "macro_f1": 0.35207409651429983,
+            "micro_f1": 0.4453268173488088,
+            "macro_precision": 0.3338876443750768,
+            "macro_recall": 0.4297446871710213
+          },
+          "test": {
+            "loss": 0.27031686902046204,
+            "macro_f1": 0.3640909940953974,
+            "micro_f1": 0.43782070630848174,
+            "macro_precision": 0.3446203185805916,
+            "macro_recall": 0.4465796495015499
+          }
+        },
+        "mean_probs": {
+          "selected_threshold": 0.20000000000000004,
+          "validation": {
+            "macro_f1": 0.3520488382550982,
+            "micro_f1": 0.44508846857840145,
+            "macro_precision": 0.3333867527156698,
+            "macro_recall": 0.4303581841035367
+          },
+          "test": {
+            "loss": 0.2703305780887604,
+            "macro_f1": 0.36474385521454095,
+            "micro_f1": 0.43824460865631126,
+            "macro_precision": 0.3450870773056226,
+            "macro_recall": 0.4475733369719692
+          }
+        }
+      }
+    },
+    {
+      "experiment": "E7_alternative_aggregation",
+      "seed": 7,
+      "source_checkpoint": "output/semantic_dataset/runs/E6_none_seed7/best_model.pt",
+      "source_checkpoint_epoch": 4,
+      "source_checkpoint_validation_macro_f1": 0.34823457628284005,
+      "validation": {
+        "graphs": 2472,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0851624231782264,
+        "max_alternatives_per_character": 3
+      },
+      "test": {
+        "graphs": 2459,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0794556628621599,
+        "max_alternatives_per_character": 3
+      },
+      "methods": {
+        "mean_logits": {
+          "selected_threshold": 0.15000000000000002,
+          "validation": {
+            "macro_f1": 0.34823457628284005,
+            "micro_f1": 0.42921894501740787,
+            "macro_precision": 0.3094193168829298,
+            "macro_recall": 0.4737126916644784
+          },
+          "test": {
+            "loss": 0.27034375071525574,
+            "macro_f1": 0.3561469505353113,
+            "micro_f1": 0.4264406334187529,
+            "macro_precision": 0.3138898325415139,
+            "macro_recall": 0.4851352147871254
+          }
+        },
+        "mean_probs": {
+          "selected_threshold": 0.15000000000000002,
+          "validation": {
+            "macro_f1": 0.3484066882161532,
+            "micro_f1": 0.429349609503183,
+            "macro_precision": 0.3093883706874617,
+            "macro_recall": 0.4744876243714737
+          },
+          "test": {
+            "loss": 0.27035945653915405,
+            "macro_f1": 0.3560289233028992,
+            "micro_f1": 0.4262639527248851,
+            "macro_precision": 0.31367079774951423,
+            "macro_recall": 0.4853677729266603
+          }
+        }
+      }
+    },
+    {
+      "experiment": "E7_alternative_aggregation",
+      "seed": 21,
+      "source_checkpoint": "output/semantic_dataset/runs/E6_none_seed21/best_model.pt",
+      "source_checkpoint_epoch": 16,
+      "source_checkpoint_validation_macro_f1": 0.3538869818004143,
+      "validation": {
+        "graphs": 2472,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0851624231782264,
+        "max_alternatives_per_character": 3
+      },
+      "test": {
+        "graphs": 2459,
+        "characters": 2278,
+        "mean_alternatives_per_character": 1.0794556628621599,
+        "max_alternatives_per_character": 3
+      },
+      "methods": {
+        "mean_logits": {
+          "selected_threshold": 0.20000000000000004,
+          "validation": {
+            "macro_f1": 0.3538869818004143,
+            "micro_f1": 0.4283742331288344,
+            "macro_precision": 0.31832660669220036,
+            "macro_recall": 0.4353043912320095
+          },
+          "test": {
+            "loss": 0.29670250415802,
+            "macro_f1": 0.36411115368628566,
+            "micro_f1": 0.4234878180001537,
+            "macro_precision": 0.3216921134585159,
+            "macro_recall": 0.44850399307712613
+          }
+        },
+        "mean_probs": {
+          "selected_threshold": 0.20000000000000004,
+          "validation": {
+            "macro_f1": 0.3535044826986446,
+            "micro_f1": 0.4279162207613515,
+            "macro_precision": 0.3167407046274366,
+            "macro_recall": 0.436781122560165
+          },
+          "test": {
+            "loss": 0.2963358461856842,
+            "macro_f1": 0.3635890878148421,
+            "micro_f1": 0.4228352490421456,
+            "macro_precision": 0.32040012964982834,
+            "macro_recall": 0.44933339105991293
+          }
+        }
+      }
+    }
+  ]
+}
