@@ -1,0 +1,48 @@
+{
+  "experiments": [
+    {
+      "depth": 1,
+      "seed": 42,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 1,
+      "seed": 7,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 1,
+      "seed": 21,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 2,
+      "seed": 7,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 2,
+      "seed": 21,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 3,
+      "seed": 42,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 3,
+      "seed": 7,
+      "status": "SUCCESS"
+    },
+    {
+      "depth": 3,
+      "seed": 21,
+      "status": "SUCCESS"
+    }
+  ],
+  "successful": 8,
+  "skipped": 0,
+  "failed": 0,
+  "total_seconds": 11037.005318
+}

@@ -1,4 +1,4 @@
-
+import os
 import json
 import random
 from collections import Counter, defaultdict
@@ -32,8 +32,14 @@ NUM_CLASSES = 20
 EPOCHS = 30
 LR = 0.001
 
-DEPTH = 2  # 1 - 3
-SEED = 42
+DEPTH = int(os.environ.get("E4_DEPTH", "2"))
+SEED = int(os.environ.get("E4_SEED", "42"))
+
+if DEPTH not in (1, 2, 3):
+    raise ValueError(f"Invalid DEPTH: {DEPTH}")
+
+if SEED not in (7, 21, 42):
+    raise ValueError(f"Invalid SEED: {SEED}")
 
 RUN_DIR = DATA_DIR / "runs" / (
     f"E4_depth{DEPTH}_seed{SEED}"
