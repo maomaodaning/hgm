@@ -1,0 +1,15 @@
+{
+  "experiment": "E6_structural_features",
+  "feature_mode": "root",
+  "num_layers": 2,
+  "pooling": "sum",
+  "best_epoch": 9,
+  "best_validation_macro_f1": 0.35180185198663044,
+  "selected_threshold": 0.15000000000000002,
+  "test_characters": 2278,
+  "test_loss": 0.2732402980327606,
+  "macro_f1": 0.3532730936101641,
+  "micro_f1": 0.4260188717125075,
+  "macro_precision": 0.30918783489776236,
+  "macro_recall": 0.4836663035196427
+}
