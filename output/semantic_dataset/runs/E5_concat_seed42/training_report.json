@@ -1,0 +1,14 @@
+{
+  "experiment": "E5_pooling",
+  "num_layers": 2,
+  "aggregation": "concat",
+  "best_epoch": 8,
+  "best_validation_macro_f1": 0.3500385122073486,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.2727530598640442,
+  "macro_f1": 0.36595253127956817,
+  "micro_f1": 0.4394238059135709,
+  "macro_precision": 0.3316714660783623,
+  "macro_recall": 0.45408347877022337
+}

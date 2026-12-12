@@ -1,0 +1,38 @@
+{
+  "experiments": [
+    {
+      "aggregation": "sum",
+      "seed": 42,
+      "status": "SUCCESS"
+    },
+    {
+      "aggregation": "sum",
+      "seed": 7,
+      "status": "SUCCESS"
+    },
+    {
+      "aggregation": "sum",
+      "seed": 21,
+      "status": "SUCCESS"
+    },
+    {
+      "aggregation": "concat",
+      "seed": 42,
+      "status": "SUCCESS"
+    },
+    {
+      "aggregation": "concat",
+      "seed": 7,
+      "status": "SUCCESS"
+    },
+    {
+      "aggregation": "concat",
+      "seed": 21,
+      "status": "SUCCESS"
+    }
+  ],
+  "successful": 6,
+  "skipped": 0,
+  "failed": 0,
+  "total_seconds": 6876.794666
+}
