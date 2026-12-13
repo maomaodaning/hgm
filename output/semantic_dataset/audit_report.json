@@ -1,0 +1,143 @@
+{
+  "files": {
+    "graphs_pt": "output\\graph_dataset\\graphs.pt",
+    "metadata": "output\\graph_dataset\\metadata.json",
+    "graphs_jsonl": "output\\graph_dataset\\graphs.jsonl",
+    "vocab": "output\\graph_dataset\\vocab.json",
+    "semantic_labels": "data\\semantic_labels.json"
+  },
+  "errors": [],
+  "warnings": [],
+  "metadata": {
+    "records": 92511,
+    "unique_graph_ids": 92511,
+    "unique_character_ids": 88889,
+    "duplicate_graph_ids": 0
+  },
+  "graphs_jsonl_alignment": {
+    "records": 92511,
+    "unique_graph_ids": 92511,
+    "metadata_order_matches_jsonl": true,
+    "metadata_character_id_mismatches": 0,
+    "metadata_graph_ids_missing_from_jsonl": 0,
+    "jsonl_graph_ids_missing_from_metadata": 0
+  },
+  "graphs_pt": {
+    "graphs": 92511,
+    "graphs_with_graph_id_attribute": 0,
+    "graph_id_attribute_order_mismatches": 0
+  },
+  "semantic_labels": {
+    "characters": 23310,
+    "empty_label_characters": 0,
+    "invalid_label_records": 0,
+    "characters_in_graph_metadata": 88889,
+    "metadata_characters_without_labels": 66109,
+    "label_characters_without_graphs": 530,
+    "positive_character_counts_by_class": {
+      "0": 3400,
+      "1": 1303,
+      "2": 631,
+      "3": 1598,
+      "4": 3451,
+      "5": 1240,
+      "6": 1955,
+      "7": 4976,
+      "8": 2849,
+      "9": 2216,
+      "10": 1427,
+      "11": 1014,
+      "12": 782,
+      "13": 1586,
+      "14": 1754,
+      "15": 3789,
+      "16": 812,
+      "17": 6783,
+      "18": 1169,
+      "19": 8239
+    }
+  },
+  "alternatives": {
+    "characters": 88889,
+    "graphs": 92511,
+    "graphs_per_character_distribution": {
+      "1": 85388,
+      "2": 3388,
+      "3": 106,
+      "4": 6,
+      "5": 1
+    },
+    "maximum_alternatives_per_character": 5
+  },
+  "splits": {
+    "train": {
+      "exists": true,
+      "graphs": 19856,
+      "unique_characters_with_id": 18224,
+      "graphs_without_character_id": 0,
+      "graphs_without_y": 0,
+      "characters_with_inconsistent_y": 0,
+      "graphs_per_character_distribution": {
+        "1": 16659,
+        "2": 1503,
+        "3": 57,
+        "4": 5
+      },
+      "node_counts_by_type": {
+        "component": 41058,
+        "operator": 20805
+      },
+      "label_vectors_available_for": 18224
+    },
+    "val": {
+      "exists": true,
+      "graphs": 2491,
+      "unique_characters_with_id": 2278,
+      "graphs_without_character_id": 0,
+      "graphs_without_y": 0,
+      "characters_with_inconsistent_y": 0,
+      "graphs_per_character_distribution": {
+        "1": 2077,
+        "2": 191,
+        "3": 9,
+        "5": 1
+      },
+      "node_counts_by_type": {
+        "component": 5161,
+        "operator": 2608
+      },
+      "label_vectors_available_for": 2278
+    },
+    "test": {
+      "exists": true,
+      "graphs": 2492,
+      "unique_characters_with_id": 2278,
+      "graphs_without_character_id": 0,
+      "graphs_without_y": 0,
+      "characters_with_inconsistent_y": 0,
+      "graphs_per_character_distribution": {
+        "1": 2073,
+        "2": 196,
+        "3": 9
+      },
+      "node_counts_by_type": {
+        "component": 5148,
+        "operator": 2613
+      },
+      "label_vectors_available_for": 2278
+    }
+  },
+  "split_character_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "vocab": {
+    "component_vocab_size": 9939,
+    "operator_vocab_size": 13,
+    "component_unk_index": 0,
+    "operator_unk_index": 0,
+    "note": "This reports vocabulary size only. Whether it was built from the full corpus or train split must be established from the graph-vocabulary builder."
+  },
+  "status": "PASS"
+}

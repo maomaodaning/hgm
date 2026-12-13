@@ -1,0 +1,100 @@
+{
+  "experiment": "E6_structural_features",
+  "feature_modes": [
+    "none",
+    "depth",
+    "root"
+  ],
+  "seeds": [
+    42,
+    7,
+    21
+  ],
+  "experiments": [
+    {
+      "feature_mode": "none",
+      "seed": 42,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1264.37,
+      "report": "output\\semantic_dataset\\runs\\E6_none_seed42\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_none_seed42.log"
+    },
+    {
+      "feature_mode": "none",
+      "seed": 7,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 845.52,
+      "report": "output\\semantic_dataset\\runs\\E6_none_seed7\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_none_seed7.log"
+    },
+    {
+      "feature_mode": "none",
+      "seed": 21,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1264.06,
+      "report": "output\\semantic_dataset\\runs\\E6_none_seed21\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_none_seed21.log"
+    },
+    {
+      "feature_mode": "depth",
+      "seed": 42,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1619.84,
+      "report": "output\\semantic_dataset\\runs\\E6_depth_seed42\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_depth_seed42.log"
+    },
+    {
+      "feature_mode": "depth",
+      "seed": 7,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1588.54,
+      "report": "output\\semantic_dataset\\runs\\E6_depth_seed7\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_depth_seed7.log"
+    },
+    {
+      "feature_mode": "depth",
+      "seed": 21,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1594.59,
+      "report": "output\\semantic_dataset\\runs\\E6_depth_seed21\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_depth_seed21.log"
+    },
+    {
+      "feature_mode": "root",
+      "seed": 42,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 1483.94,
+      "report": "output\\semantic_dataset\\runs\\E6_root_seed42\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_root_seed42.log"
+    },
+    {
+      "feature_mode": "root",
+      "seed": 7,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 859.92,
+      "report": "output\\semantic_dataset\\runs\\E6_root_seed7\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_root_seed7.log"
+    },
+    {
+      "feature_mode": "root",
+      "seed": 21,
+      "status": "SUCCESS",
+      "return_code": 0,
+      "elapsed_seconds": 830.55,
+      "report": "output\\semantic_dataset\\runs\\E6_root_seed21\\training_report.json",
+      "log": "output\\semantic_dataset\\runs\\E6_launcher_logs\\E6_root_seed21.log"
+    }
+  ],
+  "successful": 9,
+  "skipped": 0,
+  "failed": 0,
+  "total_seconds": 11351.32
+}

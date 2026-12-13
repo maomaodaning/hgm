@@ -1,0 +1,64 @@
+C:\Users\Redmi\source\repos\HGM\venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Device: cpu
+Loading datasets...
+Training graphs: 19908
+Training characters: 18224
+Components: 9939
+Operators: 13
+Collapsed edge types: [('component', 'rev_child', 'operator'), ('operator', 'child', 'component'), ('operator', 'child', 'operator'), ('operator', 'rev_child', 'operator')]
+Epoch 01 | Train Loss: 0.2832 | Val Loss: 0.2854 | Val Macro F1: 0.3065 | Val Micro F1: 0.4024 | Threshold: 0.15
+  --> Best ablation checkpoint saved (Macro F1: 0.3065)
+Epoch 02 | Train Loss: 0.2549 | Val Loss: 0.2793 | Val Macro F1: 0.3167 | Val Micro F1: 0.4178 | Threshold: 0.15
+  --> Best ablation checkpoint saved (Macro F1: 0.3167)
+Epoch 03 | Train Loss: 0.2486 | Val Loss: 0.2761 | Val Macro F1: 0.3391 | Val Micro F1: 0.4388 | Threshold: 0.20
+  --> Best ablation checkpoint saved (Macro F1: 0.3391)
+Epoch 04 | Train Loss: 0.2440 | Val Loss: 0.2738 | Val Macro F1: 0.3443 | Val Micro F1: 0.4250 | Threshold: 0.15
+  --> Best ablation checkpoint saved (Macro F1: 0.3443)
+Epoch 05 | Train Loss: 0.2404 | Val Loss: 0.2748 | Val Macro F1: 0.3382 | Val Micro F1: 0.4284 | Threshold: 0.15
+Epoch 06 | Train Loss: 0.2368 | Val Loss: 0.2744 | Val Macro F1: 0.3430 | Val Micro F1: 0.4172 | Threshold: 0.15
+Epoch 07 | Train Loss: 0.2337 | Val Loss: 0.2768 | Val Macro F1: 0.3453 | Val Micro F1: 0.4418 | Threshold: 0.20
+  --> Best ablation checkpoint saved (Macro F1: 0.3453)
+Epoch 08 | Train Loss: 0.2302 | Val Loss: 0.2778 | Val Macro F1: 0.3500 | Val Micro F1: 0.4399 | Threshold: 0.20
+  --> Best ablation checkpoint saved (Macro F1: 0.3500)
+Epoch 09 | Train Loss: 0.2269 | Val Loss: 0.2786 | Val Macro F1: 0.3464 | Val Micro F1: 0.4220 | Threshold: 0.15
+Epoch 10 | Train Loss: 0.2235 | Val Loss: 0.2852 | Val Macro F1: 0.3426 | Val Micro F1: 0.4267 | Threshold: 0.15
+Epoch 11 | Train Loss: 0.2205 | Val Loss: 0.2833 | Val Macro F1: 0.3374 | Val Micro F1: 0.4283 | Threshold: 0.20
+Epoch 12 | Train Loss: 0.2176 | Val Loss: 0.2861 | Val Macro F1: 0.3442 | Val Micro F1: 0.4332 | Threshold: 0.20
+Epoch 13 | Train Loss: 0.2143 | Val Loss: 0.2928 | Val Macro F1: 0.3401 | Val Micro F1: 0.4274 | Threshold: 0.20
+Epoch 14 | Train Loss: 0.2108 | Val Loss: 0.2903 | Val Macro F1: 0.3458 | Val Micro F1: 0.4257 | Threshold: 0.20
+Epoch 15 | Train Loss: 0.2079 | Val Loss: 0.2968 | Val Macro F1: 0.3421 | Val Micro F1: 0.4142 | Threshold: 0.15
+Epoch 16 | Train Loss: 0.2043 | Val Loss: 0.3028 | Val Macro F1: 0.3403 | Val Micro F1: 0.4241 | Threshold: 0.20
+Epoch 17 | Train Loss: 0.2018 | Val Loss: 0.3008 | Val Macro F1: 0.3455 | Val Micro F1: 0.4289 | Threshold: 0.25
+Epoch 18 | Train Loss: 0.1992 | Val Loss: 0.3055 | Val Macro F1: 0.3331 | Val Micro F1: 0.4169 | Threshold: 0.20
+Epoch 19 | Train Loss: 0.1965 | Val Loss: 0.3129 | Val Macro F1: 0.3282 | Val Micro F1: 0.4172 | Threshold: 0.20
+Epoch 20 | Train Loss: 0.1929 | Val Loss: 0.3174 | Val Macro F1: 0.3410 | Val Micro F1: 0.4149 | Threshold: 0.20
+Epoch 21 | Train Loss: 0.1906 | Val Loss: 0.3199 | Val Macro F1: 0.3335 | Val Micro F1: 0.4156 | Threshold: 0.20
+Epoch 22 | Train Loss: 0.1879 | Val Loss: 0.3257 | Val Macro F1: 0.3318 | Val Micro F1: 0.4116 | Threshold: 0.15
+Epoch 23 | Train Loss: 0.1853 | Val Loss: 0.3269 | Val Macro F1: 0.3297 | Val Micro F1: 0.4152 | Threshold: 0.20
+Epoch 24 | Train Loss: 0.1827 | Val Loss: 0.3355 | Val Macro F1: 0.3331 | Val Micro F1: 0.4071 | Threshold: 0.15
+Epoch 25 | Train Loss: 0.1796 | Val Loss: 0.3387 | Val Macro F1: 0.3333 | Val Micro F1: 0.4168 | Threshold: 0.20
+Epoch 26 | Train Loss: 0.1771 | Val Loss: 0.3450 | Val Macro F1: 0.3330 | Val Micro F1: 0.4037 | Threshold: 0.15
+Epoch 27 | Train Loss: 0.1749 | Val Loss: 0.3509 | Val Macro F1: 0.3344 | Val Micro F1: 0.4147 | Threshold: 0.20
+Epoch 28 | Train Loss: 0.1732 | Val Loss: 0.3579 | Val Macro F1: 0.3354 | Val Micro F1: 0.4108 | Threshold: 0.20
+Epoch 29 | Train Loss: 0.1698 | Val Loss: 0.3694 | Val Macro F1: 0.3299 | Val Micro F1: 0.4004 | Threshold: 0.15
+Epoch 30 | Train Loss: 0.1679 | Val Loss: 0.3703 | Val Macro F1: 0.3333 | Val Micro F1: 0.4106 | Threshold: 0.20
+
+Training completed.
+Loading best ablation checkpoint...
+
+Final E5 test results:
+{
+  "experiment": "E5_pooling",
+  "num_layers": 2,
+  "aggregation": "concat",
+  "best_epoch": 8,
+  "best_validation_macro_f1": 0.3500385122073486,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.2727530598640442,
+  "macro_f1": 0.36595253127956817,
+  "micro_f1": 0.4394238059135709,
+  "macro_precision": 0.3316714660783623,
+  "macro_recall": 0.45408347877022337
+}

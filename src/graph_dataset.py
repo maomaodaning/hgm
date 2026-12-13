@@ -168,17 +168,56 @@ def build_dataset(input_path: Path, output_dir: Path, export_pyg: bool = True) -
     )
 
     pyg_status = "not_requested"
+
     if export_pyg:
         try:
             import torch
-            pyg_graphs = [
-                to_pyg_heterodata(g, component_vocab, operator_vocab)
-                for g in graph_structures
-            ]
+
+            if len(graph_structures) != len(graph_records):
+                raise ValueError(
+                    "Graph structures and graph records have different lengths: "
+                    f"{len(graph_structures)} != {len(graph_records)}"
+                )
+
+            pyg_graphs = []
+
+            for graph, record in zip(
+                graph_structures,
+                graph_records,
+                strict=True,
+            ):
+                data = to_pyg_heterodata(
+                    graph,
+                    component_vocab,
+                    operator_vocab,
+                )
+
+                # Preserve graph identity inside the PyG object.
+                data.graph_id = record["graph_id"]
+                data.character_id = record["character_id"]
+
+                pyg_graphs.append(data)
+
+            # Validate identity fields before serialization.
+            graph_ids = [data.graph_id for data in pyg_graphs]
+
+            if len(graph_ids) != len(set(graph_ids)):
+                raise ValueError("Duplicate graph_id values in PyG dataset.")
+
+            if any(
+                not data.graph_id or not data.character_id
+                for data in pyg_graphs
+            ):
+                raise ValueError(
+                    "Missing graph_id or character_id in PyG dataset."
+                )
+
             torch.save(pyg_graphs, output_dir / "graphs.pt")
             pyg_status = "saved"
+
         except ImportError as exc:
             pyg_status = f"unavailable: {exc}"
+
 
     alt_distribution = Counter(character_alt_counts.values())
     report = {

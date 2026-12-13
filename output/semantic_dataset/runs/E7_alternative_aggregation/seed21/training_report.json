@@ -1,0 +1,53 @@
+{
+  "experiment": "E7_alternative_aggregation",
+  "seed": 21,
+  "source_checkpoint": "output/semantic_dataset/runs/E6_none_seed21/best_model.pt",
+  "source_checkpoint_epoch": 16,
+  "source_checkpoint_validation_macro_f1": 0.3538869818004143,
+  "validation": {
+    "graphs": 2472,
+    "characters": 2278,
+    "mean_alternatives_per_character": 1.0851624231782264,
+    "max_alternatives_per_character": 3
+  },
+  "test": {
+    "graphs": 2459,
+    "characters": 2278,
+    "mean_alternatives_per_character": 1.0794556628621599,
+    "max_alternatives_per_character": 3
+  },
+  "methods": {
+    "mean_logits": {
+      "selected_threshold": 0.20000000000000004,
+      "validation": {
+        "macro_f1": 0.3538869818004143,
+        "micro_f1": 0.4283742331288344,
+        "macro_precision": 0.31832660669220036,
+        "macro_recall": 0.4353043912320095
+      },
+      "test": {
+        "loss": 0.29670250415802,
+        "macro_f1": 0.36411115368628566,
+        "micro_f1": 0.4234878180001537,
+        "macro_precision": 0.3216921134585159,
+        "macro_recall": 0.44850399307712613
+      }
+    },
+    "mean_probs": {
+      "selected_threshold": 0.20000000000000004,
+      "validation": {
+        "macro_f1": 0.3535044826986446,
+        "micro_f1": 0.4279162207613515,
+        "macro_precision": 0.3167407046274366,
+        "macro_recall": 0.436781122560165
+      },
+      "test": {
+        "loss": 0.2963358461856842,
+        "macro_f1": 0.3635890878148421,
+        "micro_f1": 0.4228352490421456,
+        "macro_precision": 0.32040012964982834,
+        "macro_recall": 0.44933339105991293
+      }
+    }
+  }
+}

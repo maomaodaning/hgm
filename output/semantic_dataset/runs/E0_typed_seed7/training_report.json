@@ -1,0 +1,11 @@
+{
+  "best_epoch": 13,
+  "best_validation_macro_f1": 0.3430932348931047,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.29134151339530945,
+  "macro_f1": 0.3494774327388085,
+  "micro_f1": 0.4239188467698879,
+  "macro_precision": 0.3338349691587194,
+  "macro_recall": 0.41791680206818754
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "E2_no_operators",
+  "seed": 42,
+  "best_epoch": 9,
+  "best_validation_macro_f1": 0.3444855807901834,
+  "selected_threshold": 0.15000000000000002,
+  "test_characters": 2278,
+  "test_loss": 0.29579678177833557,
+  "macro_f1": 0.33765866731889554,
+  "micro_f1": 0.40623103378515074,
+  "macro_precision": 0.2814019694015434,
+  "macro_recall": 0.4664264367156026
+}

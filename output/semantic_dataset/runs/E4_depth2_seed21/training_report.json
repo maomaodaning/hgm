@@ -1,0 +1,13 @@
+{
+  "experiment": "E4_gnn_depth",
+  "num_layers": 2,
+  "best_epoch": 16,
+  "best_validation_macro_f1": 0.3538869818004143,
+  "selected_threshold": 0.20000000000000004,
+  "test_characters": 2278,
+  "test_loss": 0.2967025339603424,
+  "macro_f1": 0.36411115368628566,
+  "micro_f1": 0.4234878180001537,
+  "macro_precision": 0.3216921134585159,
+  "macro_recall": 0.44850399307712613
+}
