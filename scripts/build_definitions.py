@@ -6,7 +6,8 @@ import os
 from pathlib import Path
 
 # Конфигурация
-DATA_DIR = Path("data")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data"
 UNIHAN_URL = "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip"
 OUTPUT_FILE = DATA_DIR / "definitions.json"
 TARGET_FILE = "Unihan_Readings.txt"

@@ -16,13 +16,15 @@ from pathlib import Path
 import torch
 
 
-GRAPH_PATH = Path("output/graph_dataset/graphs.pt")
-METADATA_PATH = Path("output/graph_dataset/metadata.json")
-GRAPH_RECORDS_PATH = Path("output/graph_dataset/graphs.jsonl")
-VOCAB_PATH = Path("output/graph_dataset/vocab.json")
-LABELS_PATH = Path("data/semantic_labels.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-SPLIT_DIR = Path("output/semantic_dataset")
+GRAPH_PATH = PROJECT_ROOT / "output/graph_dataset/graphs.pt"
+METADATA_PATH = PROJECT_ROOT / "output/graph_dataset/metadata.json"
+GRAPH_RECORDS_PATH = PROJECT_ROOT / "output/graph_dataset/graphs.jsonl"
+VOCAB_PATH = PROJECT_ROOT / "output/graph_dataset/vocab.json"
+LABELS_PATH = PROJECT_ROOT / "data/semantic_labels.json"
+
+SPLIT_DIR = PROJECT_ROOT / "output/semantic_dataset"
 SPLIT_PATHS = {
     "train": SPLIT_DIR / "train.pt",
     "val": SPLIT_DIR / "val.pt",

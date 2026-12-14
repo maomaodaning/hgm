@@ -1,12 +1,14 @@
 
 import json
+from pathlib import Path
 import torch
 
 from torch_geometric.data import HeteroData
 from torch_geometric.loader import DataLoader
 
 
-PATH = "output/graph_dataset/graphs.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PATH = str(PROJECT_ROOT / "output/graph_dataset/graphs.pt")
 BATCH_SIZE = 32
 
 

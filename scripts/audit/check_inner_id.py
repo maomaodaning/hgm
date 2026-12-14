@@ -1,7 +1,9 @@
 
+from pathlib import Path
 import torch
 
-path = "output/graph_dataset/graphs.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+path = str(PROJECT_ROOT / "output/graph_dataset/graphs.pt")
 
 graphs = torch.load(
     path,

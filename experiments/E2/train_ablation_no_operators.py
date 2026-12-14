@@ -24,8 +24,9 @@ from torch_geometric.nn import SAGEConv, global_mean_pool
 # Configuration
 # ============================================================
 
-DATA_DIR = Path("output/semantic_dataset")
-VOCAB_PATH = Path("output/graph_dataset/vocab.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = PROJECT_ROOT / "output/semantic_dataset"
+VOCAB_PATH = PROJECT_ROOT / "output/graph_dataset/vocab.json"
 
 BATCH_SIZE = 64
 HIDDEN_DIM = 128

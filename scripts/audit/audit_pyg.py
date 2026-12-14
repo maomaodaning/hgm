@@ -1,12 +1,14 @@
 
 import json
 from collections import Counter
+from pathlib import Path
 
 import torch
 from torch_geometric.data import HeteroData
 
 
-PATH = "output/graph_dataset/graphs.pt"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PATH = str(PROJECT_ROOT / "output/graph_dataset/graphs.pt")
 
 
 def main():

@@ -8,12 +8,14 @@ from pathlib import Path
 # Configuration
 # ============================================================
 
-GRAPH_PATH = Path("output/graph_dataset/graphs.pt")
-METADATA_PATH = Path("output/graph_dataset/metadata.json")
-SEMANTIC_LABELS_PATH = Path("data/semantic_labels.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-SOURCE_VOCAB_PATH = Path("output/graph_dataset/vocab.json")
-OUTPUT_DIR = Path("output/semantic_dataset_inductive")
+GRAPH_PATH = PROJECT_ROOT / "output/graph_dataset/graphs.pt"
+METADATA_PATH = PROJECT_ROOT / "output/graph_dataset/metadata.json"
+SEMANTIC_LABELS_PATH = PROJECT_ROOT / "data/semantic_labels.json"
+
+SOURCE_VOCAB_PATH = PROJECT_ROOT / "output/graph_dataset/vocab.json"
+OUTPUT_DIR = PROJECT_ROOT / "output/semantic_dataset_inductive"
 
 TRAIN_RATIO = 0.8
 VAL_RATIO = 0.1

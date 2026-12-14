@@ -22,8 +22,9 @@ from torch_geometric.nn import HeteroConv, SAGEConv, global_mean_pool
 # Configuration
 # ============================================================
 
-DATA_DIR = Path("output/semantic_dataset")
-VOCAB_PATH = Path("output/graph_dataset/vocab.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = PROJECT_ROOT / "output/semantic_dataset"
+VOCAB_PATH = PROJECT_ROOT / "output/graph_dataset/vocab.json"
 
 BATCH_SIZE = 64
 HIDDEN_DIM = 128
@@ -32,18 +33,21 @@ NUM_CLASSES = 20
 EPOCHS = 30
 LR = 0.001
 
-DEPTH = int(os.environ.get("E4_DEPTH", "2"))
-SEED = int(os.environ.get("E4_SEED", "42"))
+DEPTH = 2
+SEED = int(os.environ.get("E5_SEED", "42"))
 
-if DEPTH not in (1, 2, 3):
-    raise ValueError(f"Invalid DEPTH: {DEPTH}")
+AGGREGATION = os.environ.get("E5_AGGREGATION", "sum")
+
+if AGGREGATION not in ("sum", "concat"):
+    raise ValueError(f"Invalid AGGREGATION: {AGGREGATION}")
 
 if SEED not in (7, 21, 42):
     raise ValueError(f"Invalid SEED: {SEED}")
 
 RUN_DIR = DATA_DIR / "runs" / (
-    f"E4_depth{DEPTH}_seed{SEED}"
+    f"E5_{AGGREGATION}_seed{SEED}"
 )
+
 CHECKPOINT_PATH = RUN_DIR / "best_model.pt"
 REPORT_PATH = RUN_DIR / "training_report.json"
 
@@ -133,13 +137,14 @@ def collapse_metadata(metadata):
 class UntypedHeteroIDSModel(nn.Module):
 
     def __init__(
-        self,
-        hidden_dim,
-        num_classes,
-        num_components,
-        num_operators,
-        metadata,
-        num_layers
+    self,
+    hidden_dim,
+    num_classes,
+    num_components,
+    num_operators,
+    metadata,
+    num_layers,
+    aggregation,
     ):
         super().__init__()
 
@@ -174,6 +179,18 @@ class UntypedHeteroIDSModel(nn.Module):
             nn.Linear(hidden_dim, num_classes),
         )
 
+        self.aggregation = aggregation
+
+        if aggregation == "concat":
+            self.pool_projection = nn.Linear(
+                hidden_dim * 2,
+                hidden_dim,
+            )
+        elif aggregation != "sum":
+            raise ValueError(
+                f"Unsupported aggregation: {aggregation}"
+            )
+
     def forward(
         self,
         x_dict,
@@ -206,19 +223,11 @@ class UntypedHeteroIDSModel(nn.Module):
                 for key, value in x_dict.items()
                 }
 
-        graph_emb = torch.zeros(
-            num_graphs,
-            self.comp_emb.embedding_dim,
-            device=x_dict["component"].device,
-        )
-
         comp_pool = global_mean_pool(
             x_dict["component"],
             batch_dict["component"],
             size=num_graphs,
         )
-
-        graph_emb += comp_pool
 
         if x_dict["operator"].size(0) > 0:
             op_pool = global_mean_pool(
@@ -226,8 +235,19 @@ class UntypedHeteroIDSModel(nn.Module):
                 batch_dict["operator"],
                 size=num_graphs,
             )
+        else:
+            op_pool = torch.zeros_like(comp_pool)
 
-            graph_emb += op_pool
+        if self.aggregation == "sum":
+            graph_emb = comp_pool + op_pool
+
+        elif self.aggregation == "concat":
+            graph_emb = torch.cat(
+                [comp_pool, op_pool],
+                dim=1,
+            )
+
+            graph_emb = self.pool_projection(graph_emb)
 
         return self.classifier(graph_emb)
 
@@ -593,6 +613,7 @@ def main():
         num_operators=num_operators,
         metadata=metadata,
         num_layers=DEPTH,
+        aggregation=AGGREGATION,
     ).to(DEVICE)
 
     optimizer = torch.optim.Adam(
@@ -651,7 +672,8 @@ def main():
                 "val_macro_f1": best_val_f1,
                 "val_micro_f1": val_metrics["micro_f1"],
                 "threshold": val_threshold,
-                "experiment": "E4_gnn_depth",
+                "experiment": "E5_pooling",
+                "aggregation": AGGREGATION,
                 "num_layers": DEPTH,
                 "config": {
                     "hidden_dim": HIDDEN_DIM,
@@ -664,6 +686,7 @@ def main():
                     "epochs": EPOCHS,
                     "relation_mode": "collapsed",
                     "num_layers": DEPTH,
+                    "aggregation": AGGREGATION,
                 },
             }
 
@@ -715,8 +738,9 @@ def main():
     )
 
     results = {
-        "experiment": "E4_gnn_depth",
+        "experiment": "E5_pooling",
         "num_layers": DEPTH,
+        "aggregation": AGGREGATION,
         "best_epoch": checkpoint["epoch"],
         "best_validation_macro_f1": checkpoint["val_macro_f1"],
         "selected_threshold": threshold,
@@ -733,7 +757,7 @@ def main():
             indent=2,
         )
 
-    print("\nFinal E4 test results:")
+    print("\nFinal E5 test results:")
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
 

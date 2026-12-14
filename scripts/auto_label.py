@@ -42,9 +42,10 @@ CATEGORIES = [
 ]
 CATEGORIES_STR = "\n".join([f"{i}: {cat}" for i, cat in enumerate(CATEGORIES)])
 
-INPUT_FILE = Path("data/definitions.json")   # Файл с исходными определениями
-OUTPUT_FILE = Path("data/semantic_labels.json")
-CACHE_FILE = Path("data/labeling_cache.json") # Для сохранения прогресса
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+INPUT_FILE = PROJECT_ROOT / "data/definitions.json"   # Файл с исходными определениями
+OUTPUT_FILE = PROJECT_ROOT / "data/semantic_labels.json"
+CACHE_FILE = PROJECT_ROOT / "data/labeling_cache.json" # Для сохранения прогресса
 
 # ============================================================
 # Утилиты парсинга ответа LLM

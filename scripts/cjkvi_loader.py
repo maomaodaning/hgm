@@ -18,7 +18,8 @@ SOURCE_URL = (
     "cjkvi/cjkvi-ids/master/ids.txt"
 )
 
-DATA_DIR = Path("data/cjkvi")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = PROJECT_ROOT / "data/cjkvi"
 
 RAW_FILE = DATA_DIR / "ids.txt"
 OUTPUT_FILE = DATA_DIR / "characters.jsonl"

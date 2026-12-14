@@ -10,8 +10,9 @@ from pathlib import Path
 # Configuration
 # ============================================================
 
-ROOT_DIR = Path(__file__).resolve().parent
-TRAIN_SCRIPT = ROOT_DIR / "train_ablation_structural.py"
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = SCRIPT_DIR.parents[1]
+TRAIN_SCRIPT = SCRIPT_DIR / "train_ablation_structural.py"
 
 DATA_DIR = ROOT_DIR / "output" / "semantic_dataset"
 RUNS_DIR = DATA_DIR / "runs"

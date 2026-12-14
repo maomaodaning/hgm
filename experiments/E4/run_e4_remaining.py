@@ -10,9 +10,10 @@ from datetime import datetime
 # Configuration
 # ============================================================
 
-PROJECT_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = SCRIPT_DIR.parents[1]
 
-TRAIN_SCRIPT = PROJECT_DIR / "train_ablation_depth.py"
+TRAIN_SCRIPT = SCRIPT_DIR / "train_ablation_depth.py"
 
 RUNS_DIR = (
     PROJECT_DIR

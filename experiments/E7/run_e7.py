@@ -21,7 +21,7 @@ from torch_geometric.nn import HeteroConv, SAGEConv, global_mean_pool
 # Configuration
 # ============================================================
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 
 DATA_DIR = ROOT_DIR / "output" / "semantic_dataset"
 VOCAB_PATH = ROOT_DIR / "output" / "graph_dataset" / "vocab.json"

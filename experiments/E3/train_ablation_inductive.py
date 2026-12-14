@@ -22,7 +22,8 @@ from torch_geometric.nn import HeteroConv, SAGEConv, global_mean_pool
 # Configuration
 # ============================================================
 
-DATA_DIR = Path("output/semantic_dataset_inductive")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = PROJECT_ROOT / "output/semantic_dataset_inductive"
 VOCAB_PATH = DATA_DIR / "vocab.json"
 
 BATCH_SIZE = 64

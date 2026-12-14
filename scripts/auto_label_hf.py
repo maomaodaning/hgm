@@ -19,9 +19,10 @@ CATEGORIES = [
     "speech", "movement", "state", "other"
 ]
 
-INPUT_FILE = Path("data/definitions.json")
-OUTPUT_FILE = Path("data/semantic_labels.json")
-CACHE_FILE = Path("data/labeling_cache_hf.json")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+INPUT_FILE = PROJECT_ROOT / "data/definitions.json"
+OUTPUT_FILE = PROJECT_ROOT / "data/semantic_labels.json"
+CACHE_FILE = PROJECT_ROOT / "data/labeling_cache_hf.json"
 
 # Порог уверенности: если модель не уверена ни в одной категории,
 # ставим "other" (индекс 19). Подбери под свои данные (0.3–0.5).

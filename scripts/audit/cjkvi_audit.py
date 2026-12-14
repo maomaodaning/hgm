@@ -3,8 +3,9 @@ from collections import Counter
 from pathlib import Path
 
 
-INPUT_FILE = Path("data/cjkvi/characters.jsonl")
-OUTPUT_FILE = Path("data/cjkvi/audit_report.json")
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+INPUT_FILE = PROJECT_ROOT / "data/cjkvi/characters.jsonl"
+OUTPUT_FILE = PROJECT_ROOT / "data/cjkvi/audit_report.json"
 
 
 def analyze_tree(node, stats, depth=0):
