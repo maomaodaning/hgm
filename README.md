@@ -980,6 +980,7 @@ HGM/
 ├── requirements.txt
 ├── .gitignore
 ├── predict.py                          # Консольный инференс (использует CJKVI-IDS и GraphBuilder без загрузки graphs.pt)
+├── app.py                              # Настольный графический интерфейс (PySide6)
 │
 ├── src/                                # Основная рабочая реализация (конфигурация E0–E7)
 │   ├── __init__.py
@@ -987,6 +988,7 @@ HGM/
 │   ├── graph_dataset.py                # Построение графового корпуса (graphs.pt, graphs.jsonl, vocab.json, metadata.json)
 │   ├── dataset_semantic.py             # Формирование train/val/test выборок с семантическими метками
 │   ├── model.py                        # Финальная архитектура HeteroIDSModel (untyped child/rev_child, 2 слоя, SUM pooling)
+│   ├── predictor.py                    # Общий класс Predictor для CLI и GUI
 │   └── train.py                        # Чистое обучение финальной конфигурации модели
 │
 ├── scripts/                            # Скрипты подготовки, разметки и аудита данных
@@ -1015,6 +1017,7 @@ HGM/
 - PyTorch 2.x
 - PyTorch Geometric (PyG)
 - NumPy, scikit-learn
+- PySide6 (для настольного GUI `app.py`)
 - Для скриптов разметки (опционально): `tqdm`, `transformers` (для `auto_label_hf.py`), `openai`, `tenacity`, `python-dotenv` (для `auto_label.py`)
 
 Установка зависимостей в виртуальном окружении:
@@ -1024,16 +1027,21 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-## 10.3. Запуск предсказаний (`predict.py`)
+## 10.3. Запуск предсказаний (`app.py` и `predict.py`)
 
 После клонирования репозитория для инференса требуются следующие локальные файлы:
 - `output/graph_dataset/vocab.json` (словарь компонентов и операторов; входит в Git);
 - `data/cjkvi/ids.txt` (исходные IDS-записи CJKVI-IDS; входит в Git);
 - checkpoint обученной модели, по умолчанию `output/semantic_dataset/runs/E6_none_seed21/best_model.pt` (**не хранится в Git** из-за размера; может быть получен повторным обучением или загружен отдельно).
 
-Тяжёлый `output/graph_dataset/graphs.pt` (~1.65 ГБ) **не требуется** для `predict.py`: графы нужных альтернатив IDS строятся на лету через `IDSParser`, `GraphBuilder` и `to_pyg_heterodata`, а их логиты усредняются (`mean_logits`).
+Тяжёлый `output/graph_dataset/graphs.pt` (~1.65 ГБ) **не требуется** для `app.py` и `predict.py`: графы нужных альтернатив IDS строятся на лету через `IDSParser`, `GraphBuilder` и `to_pyg_heterodata`, а их логиты усредняются (`mean_logits`).
 
-Интерактивный режим (ввод иероглифа или IDS-выражения в консоли):
+Графический интерфейс (PySide6):
+```bash
+python app.py
+```
+
+Интерактивный консольный режим (ввод иероглифа или IDS-выражения в консоли):
 ```bash
 python predict.py
 ```

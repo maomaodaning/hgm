@@ -4,6 +4,9 @@ torch-geometric>=2.5.0
 numpy>=1.26.0
 scikit-learn>=1.4.0
 
+# Desktop GUI
+PySide6>=6.7.0
+
 # Optional: data preparation & auto-labeling scripts
 tqdm>=4.66.0
 # transformers>=4.40.0    # for scripts/auto_label_hf.py
