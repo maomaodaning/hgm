@@ -969,134 +969,71 @@ HeteroIDS не получает формальной разметки ролей
 При распространении проекта и производных наборов данных необходимо соблюдать условия лицензирования каждого внешнего источника и сохранять соответствующие уведомления об авторстве.
 
 ---
+## 6. Инструкция по запуску
 
-# 10. Структура проекта и инструкция по запуску
+### 6.1. Требования
 
-## 10.1. Структура репозитория
-
-```text
-HGM/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── predict.py                          # Консольный инференс (использует CJKVI-IDS и GraphBuilder без загрузки graphs.pt)
-│
-├── src/                                # Основная рабочая реализация (конфигурация E0–E7)
-│   ├── __init__.py
-│   ├── graph_builder.py                # IDSParser, GraphBuilder, построение словарей и PyG HeteroData
-│   ├── graph_dataset.py                # Построение графового корпуса (graphs.pt, graphs.jsonl, vocab.json, metadata.json)
-│   ├── dataset_semantic.py             # Формирование train/val/test выборок с семантическими метками
-│   ├── model.py                        # Финальная архитектура HeteroIDSModel (untyped child/rev_child, 2 слоя, SUM pooling)
-│   └── train.py                        # Чистое обучение финальной конфигурации модели
-│
-├── scripts/                            # Скрипты подготовки, разметки и аудита данных
-│   ├── cjkvi_loader.py                 # Загрузка и разбор CJKVI-IDS -> data/cjkvi/characters.jsonl
-│   ├── build_definitions.py            # Извлечение kDefinition из Unihan -> data/definitions.json
-│   ├── auto_label_hf.py                # Авторазметка через facebook/bart-large-mnli
-│   ├── auto_label.py                   # Альтернативный скрипт разметки через DeepSeek API
-│   └── audit/                          # Диагностические скрипты целостности графов, DataLoader и выборок
-│
-├── experiments/                        # Код проведённых экспериментов E0–E7 и архивные артефакты
-│   ├── E0/ ... E7/                     # Исходники и лаунчеры серий абляций E0–E7
-│   ├── legacy/                         # Ранний прототип парсера (parser.py)
-│   ├── legacy_checkpoints/             # Локальные архивные чекпоинты E0/E1 (не в Git)
-│   └── notebooks/                      # Исследовательские ноутбуки (не в Git)
-│
-├── data/                               # Исходные и производные данные (CJKVI-IDS, определения, метки)
-├── output/                             # Сгенерированные датасеты, логи и результаты запусков E0–E7
-├── results/reports/                    # Сводные JSON-отчёты аудита
-└── docs/
-    └── work_report.md                  # Качественный анализ предсказаний модели
-```
-
-## 10.2. Требования и установка
-
-- Python 3.12+
+- Python 3.12
 - PyTorch 2.x
 - PyTorch Geometric (PyG)
-- NumPy, scikit-learn
-- Для скриптов разметки (опционально): `tqdm`, `transformers` (для `auto_label_hf.py`), `openai`, `tenacity`, `python-dotenv` (для `auto_label.py`)
+- scikit-learn
+- openai, tenacity, tqdm (для скрипта разметки, опционально)
+- transformers, torch (для варианта разметки через HuggingFace)
 
-Установка зависимостей в виртуальном окружении:
+Установка в виртуальном окружении:
 ```bash
-python -m venv venv
+py -3.12 -m venv venv
 .\venv\Scripts\Activate.ps1   # Windows PowerShell
-pip install -r requirements.txt
+pip install torch torch-geometric scikit-learn
 ```
 
-## 10.3. Запуск предсказаний (`predict.py`)
+# 10. Воспроизведение пайплайна
 
-После клонирования репозитория для инференса требуются следующие локальные файлы:
-- `output/graph_dataset/vocab.json` (словарь компонентов и операторов; входит в Git);
-- `data/cjkvi/ids.txt` (исходные IDS-записи CJKVI-IDS; входит в Git);
-- checkpoint обученной модели, по умолчанию `output/semantic_dataset/runs/E6_none_seed21/best_model.pt` (**не хранится в Git** из-за размера; может быть получен повторным обучением или загружен отдельно).
+**Шаг 1: Загрузка и парсинг IDS**
+```bash
+python cjkvi-loader.py
+```
+Создаёт `data/cjkvi/characters.jsonl` с разобранными IDS-деревьями.
 
-Тяжёлый `output/graph_dataset/graphs.pt` (~1.65 ГБ) **не требуется** для `predict.py`: графы нужных альтернатив IDS строятся на лету через `IDSParser`, `GraphBuilder` и `to_pyg_heterodata`, а их логиты усредняются (`mean_logits`).
+**Шаг 2: Построение графового датасета**
+```bash
+python src/graph_dataset.py
+```
+Создаёт `output/graph_dataset/graphs.pt` (92 511 графов в формате PyG HeteroData), `metadata.json`, `vocab.json`.
 
-Интерактивный режим (ввод иероглифа или IDS-выражения в консоли):
+**Шаг 3: Получение семантических определений**
+```bash
+python build_definitions.py
+```
+Скачивает Unihan.zip и создаёт `data/definitions.json`.
+
+**Шаг 4: Автоматическая разметка (опционально)**
+```bash
+python auto_label_hf.py   # Вариант с HuggingFace (бесплатно, медленнее)
+```
+Создаёт `data/semantic_labels.json`.
+
+**Шаг 5: Склейка графов и меток**
+```bash
+python dataset_semantic.py
+```
+Создаёт `train.pt`, `val.pt`, `test.pt` в `output/semantic_dataset/`.
+
+**Шаг 6: Обучение**
+```bash
+python train.py
+```
+(Для GPU рекомендуется запуск в Google Colab с подключённым Google Диском.)
+
+**Шаг 7: Доступ к модели (консольный интерфейс)**
 ```bash
 python predict.py
 ```
+Интерактивный консольный интерфейс: ввод иероглифа → топ-3 предсказанных категорий.
 
-Пакетный режим из командной строки (выводит вероятности для всех 20 категорий):
-```bash
-python predict.py 水 河 林 与 ⿰木火
-```
+## Файлы модели
 
-При необходимости указать другой совместимый checkpoint:
-```bash
-python predict.py --checkpoint output/semantic_dataset/runs/E6_none_seed42/best_model.pt 水 河
-```
-
-## 10.4. Воспроизведение пайплайна обучения
-
-> **Примечание:** с чистого клона GitHub проект требует либо наличия предварительно сгенерированных локальных артефактов (`.pt` датасеты и чекпоинты), либо прохождения шагов подготовки и обучения ниже.
-
-**Шаг 1. Загрузка и разбор CJKVI-IDS**
-```bash
-python scripts/cjkvi_loader.py
-```
-Создаёт `data/cjkvi/characters.jsonl` и `data/cjkvi/report.json`.
-
-**Шаг 2. Построение графового датасета**
-```bash
-python -m src.graph_dataset
-```
-Создаёт `output/graph_dataset/graphs.pt` (92 511 графов `HeteroData`), `graphs.jsonl`, `metadata.json`, `vocab.json` и `dataset_report.json`.
-
-**Шаг 3. Получение словарных определений Unihan**
-```bash
-python scripts/build_definitions.py
-```
-Скачивает `Unihan.zip` и создаёт `data/definitions.json`.
-
-**Шаг 4. Автоматическая семантическая разметка (опционально)**
-```bash
-python scripts/auto_label_hf.py
-```
-Формирует псевдометки в `data/semantic_labels.json` (требует `transformers` и загрузку `facebook/bart-large-mnli`).
-
-**Шаг 5. Сборка train / val / test выборок**
-```bash
-python -m src.dataset_semantic
-```
-Создаёт `train.pt`, `val.pt`, `test.pt` и `dataset_report.json` в `output/semantic_dataset/`.
-
-**Шаг 6. Обучение финальной модели**
-```bash
-python -m src.train
-```
-Обучает `HeteroIDSModel` (untyped `child`/`rev_child`, 2 слоя `HeteroConv`/`SAGEConv`, SUM pooling, без `depth`/`root` эмбеддингов) и сохраняет лучший checkpoint и `training_report.json` в `output/semantic_dataset/runs/final_untyped_seed21/`.
-
-## 10.5. Локальные файлы, не хранящиеся в GitHub
-
-Следующие файлы исключены из Git через `.gitignore` (в основном из-за большого объёма или как локальные промежуточные/кэш-артефакты), но сохраняются локально на диске:
-
-- `output/graph_dataset/graphs.pt` (~1.65 ГБ) и `output/graph_dataset/graphs.jsonl` (~62 МБ) — полный графовый корпус (пересобираются через `python -m src.graph_dataset`);
-- `output/semantic_dataset/*.pt` и `output/semantic_dataset_inductive/*.pt` (~445 МБ на набор) — сплиты `train.pt`, `val.pt`, `test.pt` (пересобираются через `python -m src.dataset_semantic`);
-- `*.pt`, `*.pth` — сохранённые веса моделей в `output/semantic_dataset/runs/*/best_model.pt` и `experiments/legacy_checkpoints/` (получаются обучением через `python -m src.train` или экспериментальные скрипты `experiments/E*`);
-- `data/definitions.json`, `data/semantic_labels.json`, `data/labeling_cache*.json` — скачанные определения Unihan и кэш/результат авторазметки (воспроизводятся шагами 3–4);
-- `experiments/notebooks/*.ipynb` — локальные рабочие ноутбуки.
+Некоторые полученные мной файлы слишком велики для загрузки в GitHub, их можно загрузить по ссылке: ...
 
 # 11. Заключение
 

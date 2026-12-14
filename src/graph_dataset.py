@@ -7,14 +7,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from .graph_builder import (
+from graph_builder import (
     GraphBuilder,
     build_graph_vocabs,
     graph_statistics,
     to_pyg_heterodata,
 )
-
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_jsonl(path: Path):
@@ -279,10 +277,10 @@ def main():
         description="Build a graph dataset from CJKVI-IDS characters.jsonl."
     )
     parser.add_argument(
-        "--input", type=Path, default=PROJECT_ROOT / "data/cjkvi/characters.jsonl"
+        "--input", type=Path, default=Path("data/cjkvi/characters.jsonl")
     )
     parser.add_argument(
-        "--output", type=Path, default=PROJECT_ROOT / "output/graph_dataset"
+        "--output", type=Path, default=Path("output/graph_dataset")
     )
     parser.add_argument(
         "--no-pyg", action="store_true",

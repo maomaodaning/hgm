@@ -1,32 +1,21 @@
-# Environment & IDE
-.env
-.vscode/
-venv/
-.venv/
-
-# Python caches
-__pycache__/
-*.py[cod]
-.ipynb_checkpoints/
-
-# Notebooks
-experiments/notebooks/*.ipynb
-
-# Large / derived local data
-data/definitions.json
-data/labeling_cache.json
-data/labeling_cache_hf.json
-data/semantic_labels.json
-
-# Generated graph datasets
 output/graph_dataset/graphs.pt
 output/graph_dataset/graphs.jsonl
 output/graph_dataset/metadata.json
-
-# Generated semantic datasets
-output/semantic_dataset/*.pt
-output/semantic_dataset_inductive/*.pt
-
-# Model checkpoints
-*.pt
-*.pth
+.env
+.vscode
+data/definitions.json
+proj.ipynb
+train.ipynb
+data/labeling_cache_hf.json
+data/semantic_labels.json
+output/semantic_dataset/test.pt
+output/semantic_dataset/train.pt
+output/semantic_dataset/val.pt
+output/semantic_dataset_inductive/test.pt
+output/semantic_dataset_inductive/train.pt
+output/semantic_dataset_inductive/val.pt
+best_model.pt
+best_model_old.pt
+ablation_untyped_best_model.pt
+venv/
+__pycache__/model.cpython-312.pyc
