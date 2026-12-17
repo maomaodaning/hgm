@@ -1,0 +1,35 @@
+{
+  "checkpoint": "output/semantic_dataset/runs/E6_none_seed21/best_model.pt",
+  "checkpoint_sha256": "ff4652aa4a83ac4c0fc5ccb54e643fe9363b648c91675e54b6c9d391572fd2d2",
+  "catalog": {
+    "candidates": 22780,
+    "graphs": 24839,
+    "splits": {
+      "train": 18224,
+      "val": 2278,
+      "test": 2278
+    },
+    "characters_with_missing_metadata": 0,
+    "catalog_load_seconds": 81.87
+  },
+  "build": {
+    "scoring_seconds": 36.231,
+    "total_seconds": 119.0,
+    "note": "total includes catalog loading, scoring, saving and index verification"
+  },
+  "index": {
+    "directory": "output/semantic_retrieval/index",
+    "index_bytes": 8904496,
+    "load_seconds": 0.2896
+  },
+  "query_elapsed_ms": {
+    "water": 22.32,
+    "water_nature": 27.0,
+    "water_nature_movement": 22.22
+  },
+  "environment": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "torch_geometric": "2.8.1"
+  }
+}

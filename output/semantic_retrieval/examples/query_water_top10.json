@@ -1,0 +1,420 @@
+{
+  "query": "water",
+  "ranking": {
+    "name": "positive_mean_probability",
+    "description": "S_positive(c, Q) = (1 / |Q|) * sum_{i in Q} p_i(c), where p_i(c) is the character-level mean-logits sigmoid probability."
+  },
+  "index": {
+    "candidate_count": 22780,
+    "checkpoint_sha256": "ff4652aa4a83ac4c0fc5ccb54e643fe9363b648c91675e54b6c9d391572fd2d2",
+    "query_elapsed_ms": 26.756
+  },
+  "results": [
+    {
+      "character_id": "U+3D07",
+      "symbol": "㴇",
+      "split": "val",
+      "match_score": 0.9994896650314331,
+      "requested_probabilities": {
+        "water": 0.9994896650314331
+      },
+      "full_probabilities": {
+        "nature": 0.5120170712471008,
+        "water": 0.9994896650314331,
+        "fire": 4.2026144342344196e-08,
+        "plant": 3.30105507373446e-08,
+        "animal": 0.0007268566405400634,
+        "human": 5.413337476056768e-06,
+        "body_part": 3.0822225198789965e-06,
+        "action": 0.0007022045319899917,
+        "emotion": 1.7779382687876932e-05,
+        "tool": 1.9704011755550255e-09,
+        "building": 4.1256043914472684e-05,
+        "abstract": 1.7312993804807775e-05,
+        "time": 0.00010882258357014507,
+        "space": 0.00015851283387746662,
+        "color": 0.0699637308716774,
+        "sound": 0.00014094046491663903,
+        "speech": 2.0105250797541885e-09,
+        "movement": 0.03723783791065216,
+        "state": 0.0011485081631690264,
+        "other": 0.0028539898339658976
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+3D07#alt1",
+          "expression": "⿲水水水",
+          "raw_ids": "⿲水水水",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+3D58",
+      "symbol": "㵘",
+      "split": "train",
+      "match_score": 0.9978375434875488,
+      "requested_probabilities": {
+        "water": 0.9978375434875488
+      },
+      "full_probabilities": {
+        "nature": 0.26545313000679016,
+        "water": 0.9978375434875488,
+        "fire": 6.52132030154462e-07,
+        "plant": 2.08595807293932e-08,
+        "animal": 5.688262899639085e-05,
+        "human": 0.00018272956367582083,
+        "body_part": 7.584876129840268e-06,
+        "action": 0.3509785234928131,
+        "emotion": 0.00023440179938916117,
+        "tool": 4.835923846258083e-06,
+        "building": 0.0013853212585672736,
+        "abstract": 4.142691250308417e-05,
+        "time": 0.00016722988220863044,
+        "space": 0.0006989536923356354,
+        "color": 0.00010495325841475278,
+        "sound": 0.025659868493676186,
+        "speech": 1.387454972245905e-06,
+        "movement": 0.9376014471054077,
+        "state": 0.001864790334366262,
+        "other": 0.0018469789065420628
+      },
+      "graph_count": 2,
+      "ids_variants": [
+        {
+          "graph_id": "U+3D58#alt1",
+          "expression": "⿱沝沝",
+          "raw_ids": "⿱沝沝",
+          "alternative_index": 0
+        },
+        {
+          "graph_id": "U+3D58#alt2",
+          "expression": "⿰⿱水水⿱水水",
+          "raw_ids": "⿰⿱水水⿱水水",
+          "alternative_index": 1
+        }
+      ]
+    },
+    {
+      "character_id": "U+6DFC",
+      "symbol": "淼",
+      "split": "train",
+      "match_score": 0.9925469756126404,
+      "requested_probabilities": {
+        "water": 0.9925469756126404
+      },
+      "full_probabilities": {
+        "nature": 0.4326390326023102,
+        "water": 0.9925469756126404,
+        "fire": 1.733826934469107e-06,
+        "plant": 2.0158218205779121e-07,
+        "animal": 2.8475411454564892e-05,
+        "human": 0.00014883989933878183,
+        "body_part": 2.0631839561247034e-06,
+        "action": 0.32897642254829407,
+        "emotion": 0.0010418820893391967,
+        "tool": 1.703511043160688e-05,
+        "building": 0.0021770689636468887,
+        "abstract": 0.00034069217508658767,
+        "time": 0.0004740212461911142,
+        "space": 0.00186374771874398,
+        "color": 0.00014089517935644835,
+        "sound": 0.031825222074985504,
+        "speech": 4.011068540421547e-06,
+        "movement": 0.8712727427482605,
+        "state": 0.0028674788773059845,
+        "other": 0.007709168363362551
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+6DFC#alt1",
+          "expression": "⿱水沝",
+          "raw_ids": "⿱水沝",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+24073",
+      "symbol": "𤁳",
+      "split": "train",
+      "match_score": 0.9918732047080994,
+      "requested_probabilities": {
+        "water": 0.9918732047080994
+      },
+      "full_probabilities": {
+        "nature": 0.5655179023742676,
+        "water": 0.9918732047080994,
+        "fire": 1.0137422577827238e-05,
+        "plant": 5.569122004089877e-05,
+        "animal": 0.00014657265273854136,
+        "human": 0.0007574131013825536,
+        "body_part": 3.54408475686796e-05,
+        "action": 0.15774694085121155,
+        "emotion": 0.008097336627542973,
+        "tool": 3.7333742511691526e-05,
+        "building": 0.0002847651776392013,
+        "abstract": 0.00042734903399832547,
+        "time": 0.0001229201297974214,
+        "space": 0.00046629415010102093,
+        "color": 0.009232031181454659,
+        "sound": 0.09955387562513351,
+        "speech": 5.0567694415804e-05,
+        "movement": 0.7866324186325073,
+        "state": 0.001421053078956902,
+        "other": 0.011827139183878899
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+24073#alt1",
+          "expression": "⿰氵霅",
+          "raw_ids": "⿰氵霅",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+7014",
+      "symbol": "瀔",
+      "split": "train",
+      "match_score": 0.990513026714325,
+      "requested_probabilities": {
+        "water": 0.990513026714325
+      },
+      "full_probabilities": {
+        "nature": 0.5265876054763794,
+        "water": 0.990513026714325,
+        "fire": 1.6538944692001678e-05,
+        "plant": 4.9061804929806385e-06,
+        "animal": 0.00011696506408043206,
+        "human": 0.009031834080815315,
+        "body_part": 3.1725005101179704e-05,
+        "action": 0.04236287623643875,
+        "emotion": 0.01156242098659277,
+        "tool": 2.0444265828700736e-05,
+        "building": 0.0008760998025536537,
+        "abstract": 0.0014949511969462037,
+        "time": 0.0023195799440145493,
+        "space": 0.002952574985101819,
+        "color": 0.0016948799602687359,
+        "sound": 0.041906844824552536,
+        "speech": 0.00012975103163626045,
+        "movement": 0.6004896759986877,
+        "state": 0.02783377654850483,
+        "other": 0.017071710899472237
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+7014#alt1",
+          "expression": "⿰氵穀",
+          "raw_ids": "⿰氵穀",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+3D72",
+      "symbol": "㵲",
+      "split": "test",
+      "match_score": 0.9882971048355103,
+      "requested_probabilities": {
+        "water": 0.9882971048355103
+      },
+      "full_probabilities": {
+        "nature": 0.031197715550661087,
+        "water": 0.9882971048355103,
+        "fire": 0.0007271590293385088,
+        "plant": 1.0372110637035803e-07,
+        "animal": 4.864088509748399e-07,
+        "human": 0.005023954436182976,
+        "body_part": 7.135631312849e-05,
+        "action": 0.584919810295105,
+        "emotion": 0.31086796522140503,
+        "tool": 0.0010992743773385882,
+        "building": 0.00043918576557189226,
+        "abstract": 0.003958141431212425,
+        "time": 0.002123586367815733,
+        "space": 0.006766737904399633,
+        "color": 0.0002488213067408651,
+        "sound": 0.011165525764226913,
+        "speech": 0.00018804021237883717,
+        "movement": 0.80950927734375,
+        "state": 0.0048418124206364155,
+        "other": 0.01819329522550106
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+3D72#alt1",
+          "expression": "⿰氵舞",
+          "raw_ids": "⿰氵舞",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+3CFA",
+      "symbol": "㳺",
+      "split": "train",
+      "match_score": 0.9879733324050903,
+      "requested_probabilities": {
+        "water": 0.9879733324050903
+      },
+      "full_probabilities": {
+        "nature": 0.024883126839995384,
+        "water": 0.9879733324050903,
+        "fire": 3.375782034709118e-05,
+        "plant": 4.650691153074149e-06,
+        "animal": 0.00016324974421877414,
+        "human": 0.36002787947654724,
+        "body_part": 0.0075913784094154835,
+        "action": 0.01921119913458824,
+        "emotion": 0.009763579815626144,
+        "tool": 1.4650094271928538e-05,
+        "building": 0.010019112378358841,
+        "abstract": 2.152639535779599e-05,
+        "time": 0.0019100805511698127,
+        "space": 0.3125479221343994,
+        "color": 0.004468210507184267,
+        "sound": 0.00036332604940980673,
+        "speech": 1.3246829439594876e-05,
+        "movement": 0.26032644510269165,
+        "state": 0.03837770223617554,
+        "other": 0.0018742942484095693
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+3CFA#alt1",
+          "expression": "⿲氵扌⿱𠂉子",
+          "raw_ids": "⿲氵扌⿱𠂉子",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+3CE8",
+      "symbol": "㳨",
+      "split": "train",
+      "match_score": 0.9874274134635925,
+      "requested_probabilities": {
+        "water": 0.9874274134635925
+      },
+      "full_probabilities": {
+        "nature": 0.026531510055065155,
+        "water": 0.9874274134635925,
+        "fire": 3.406205360079184e-05,
+        "plant": 7.698437002545688e-06,
+        "animal": 1.65836881933501e-05,
+        "human": 0.0033388184383511543,
+        "body_part": 0.0010453375289216638,
+        "action": 0.7292554378509521,
+        "emotion": 0.026895781978964806,
+        "tool": 0.0023779754992574453,
+        "building": 0.000837967440020293,
+        "abstract": 0.006265709176659584,
+        "time": 0.005421333014965057,
+        "space": 0.005279358010739088,
+        "color": 0.000622980878688395,
+        "sound": 0.011157636530697346,
+        "speech": 0.0002650038222782314,
+        "movement": 0.8809378147125244,
+        "state": 0.0024448528420180082,
+        "other": 0.0494706891477108
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+3CE8#alt1",
+          "expression": "⿰氵𣧄",
+          "raw_ids": "⿰氵𣧄",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+4484",
+      "symbol": "䒄",
+      "split": "val",
+      "match_score": 0.9865279197692871,
+      "requested_probabilities": {
+        "water": 0.9865279197692871
+      },
+      "full_probabilities": {
+        "nature": 0.01753057725727558,
+        "water": 0.9865279197692871,
+        "fire": 2.490088945705793e-06,
+        "plant": 0.0008205178892239928,
+        "animal": 0.005023120436817408,
+        "human": 0.002128713531419635,
+        "body_part": 0.0035106991417706013,
+        "action": 0.2388489693403244,
+        "emotion": 0.0006483689066953957,
+        "tool": 0.008185258135199547,
+        "building": 0.0038238386623561382,
+        "abstract": 0.0015280006919056177,
+        "time": 0.0005051410989835858,
+        "space": 0.0006481934688054025,
+        "color": 0.010284965857863426,
+        "sound": 0.0957784354686737,
+        "speech": 0.0002051875926554203,
+        "movement": 0.9379193782806396,
+        "state": 0.0034148553386330605,
+        "other": 0.14201071858406067
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+4484#alt1",
+          "expression": "⿰舟冨",
+          "raw_ids": "⿰舟冨",
+          "alternative_index": 0
+        }
+      ]
+    },
+    {
+      "character_id": "U+6E86",
+      "symbol": "溆",
+      "split": "train",
+      "match_score": 0.9844771027565002,
+      "requested_probabilities": {
+        "water": 0.9844771027565002
+      },
+      "full_probabilities": {
+        "nature": 0.6621347665786743,
+        "water": 0.9844771027565002,
+        "fire": 4.193508721073158e-05,
+        "plant": 0.00013732622028328478,
+        "animal": 0.0002151179505744949,
+        "human": 0.0016752684023231268,
+        "body_part": 0.00032755432766862214,
+        "action": 0.19009599089622498,
+        "emotion": 0.024255255237221718,
+        "tool": 0.0009168997057713568,
+        "building": 0.0016595813212916255,
+        "abstract": 0.0028474119026213884,
+        "time": 0.000578659528400749,
+        "space": 0.002806452801451087,
+        "color": 0.0018144852947443724,
+        "sound": 0.10078336298465729,
+        "speech": 6.78440264891833e-05,
+        "movement": 0.7485131621360779,
+        "state": 0.0034313497599214315,
+        "other": 0.053052935749292374
+      },
+      "graph_count": 1,
+      "ids_variants": [
+        {
+          "graph_id": "U+6E86#alt1",
+          "expression": "⿰氵叙",
+          "raw_ids": "⿰氵叙",
+          "alternative_index": 0
+        }
+      ]
+    }
+  ]
+}

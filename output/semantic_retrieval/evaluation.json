@@ -1,0 +1,442 @@
+{
+  "split": "test",
+  "k": 10,
+  "catalog_candidates": 22780,
+  "checkpoint_sha256": "ff4652aa4a83ac4c0fc5ccb54e643fe9363b648c91675e54b6c9d391572fd2d2",
+  "label_source": "automatic pseudo-labels from the project's semantic dataset",
+  "note": "Precision@K, Recall@K and NDCG@K are auxiliary diagnostics only. They do not establish linguistic correctness.",
+  "queries": [
+    {
+      "query": "water",
+      "split": "test",
+      "k": 10,
+      "pool_size": 2278,
+      "precision_at_k": 0.9,
+      "recall_at_k": 0.06040268456375839,
+      "ndcg_at_k": 0.8611375561264456,
+      "total_relevant": 149,
+      "mean_graded_relevance_at_k": 0.9,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+3D72",
+          "symbol": "㵲",
+          "split": "test",
+          "score": 0.9882971048355103,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+6FEE",
+          "symbol": "濮",
+          "split": "test",
+          "score": 0.9800467491149902,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+3D3D",
+          "symbol": "㴽",
+          "split": "test",
+          "score": 0.9690487384796143,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+3D93",
+          "symbol": "㶓",
+          "split": "test",
+          "score": 0.952890932559967,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+6DA7",
+          "symbol": "涧",
+          "split": "test",
+          "score": 0.9372482299804688,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+6DF4",
+          "symbol": "淴",
+          "split": "test",
+          "score": 0.9365609288215637,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+6CBC",
+          "symbol": "沼",
+          "split": "test",
+          "score": 0.9244001507759094,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+6FBD",
+          "symbol": "澽",
+          "split": "test",
+          "score": 0.9241458177566528,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+8223",
+          "symbol": "舣",
+          "split": "test",
+          "score": 0.9240590333938599,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+9701",
+          "symbol": "霁",
+          "split": "test",
+          "score": 0.9135024547576904,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    },
+    {
+      "query": "water, nature",
+      "split": "test",
+      "k": 10,
+      "pool_size": 2278,
+      "precision_at_k": 0.3,
+      "recall_at_k": 0.061224489795918366,
+      "ndcg_at_k": 0.49378033442296193,
+      "total_relevant": 49,
+      "mean_graded_relevance_at_k": 0.55,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+3D9E",
+          "symbol": "㶞",
+          "split": "test",
+          "score": 0.7871299088001251,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+6D74",
+          "symbol": "浴",
+          "split": "test",
+          "score": 0.7861560881137848,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+4CBA",
+          "symbol": "䲺",
+          "split": "test",
+          "score": 0.760400652885437,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+6CBC",
+          "symbol": "沼",
+          "split": "test",
+          "score": 0.7602360248565674,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+6E6F",
+          "symbol": "湯",
+          "split": "test",
+          "score": 0.7076562941074371,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+3D3D",
+          "symbol": "㴽",
+          "split": "test",
+          "score": 0.6997721791267395,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+6E87",
+          "symbol": "溇",
+          "split": "test",
+          "score": 0.6843454241752625,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+6D1F",
+          "symbol": "洟",
+          "split": "test",
+          "score": 0.6746473014354706,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+4A2F",
+          "symbol": "䨯",
+          "split": "test",
+          "score": 0.6693551242351532,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+9701",
+          "symbol": "霁",
+          "split": "test",
+          "score": 0.6644987761974335,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    },
+    {
+      "query": "water, nature, movement",
+      "split": "test",
+      "k": 10,
+      "pool_size": 2278,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.08695652173913043,
+      "ndcg_at_k": 0.5294154814607255,
+      "total_relevant": 23,
+      "mean_graded_relevance_at_k": 0.5333333333333333,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+6CBC",
+          "symbol": "沼",
+          "split": "test",
+          "score": 0.7345448732376099,
+          "strict_relevant": false,
+          "graded_relevance": 0.6666666666666666,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 0
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+3D9E",
+          "symbol": "㶞",
+          "split": "test",
+          "score": 0.6944655577341715,
+          "strict_relevant": false,
+          "graded_relevance": 0.6666666666666666,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+6E87",
+          "symbol": "溇",
+          "split": "test",
+          "score": 0.6717492540677389,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+6DF4",
+          "symbol": "淴",
+          "split": "test",
+          "score": 0.6685487627983093,
+          "strict_relevant": false,
+          "graded_relevance": 0.3333333333333333,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0,
+            "movement": 0
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+6DA7",
+          "symbol": "涧",
+          "split": "test",
+          "score": 0.661520799001058,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+6D74",
+          "symbol": "浴",
+          "split": "test",
+          "score": 0.6519903242588043,
+          "strict_relevant": false,
+          "graded_relevance": 0.3333333333333333,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0,
+            "movement": 0
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+9701",
+          "symbol": "霁",
+          "split": "test",
+          "score": 0.6457082629203796,
+          "strict_relevant": false,
+          "graded_relevance": 0.6666666666666666,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 0
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+6FEE",
+          "symbol": "濮",
+          "split": "test",
+          "score": 0.642228752374649,
+          "strict_relevant": false,
+          "graded_relevance": 0.3333333333333333,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+6EC7",
+          "symbol": "滇",
+          "split": "test",
+          "score": 0.6326359510421753,
+          "strict_relevant": false,
+          "graded_relevance": 0.3333333333333333,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+6CD9",
+          "symbol": "泙",
+          "split": "test",
+          "score": 0.6295235455036163,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0,
+            "movement": 0
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    }
+  ]
+}

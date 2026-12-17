@@ -1,0 +1,442 @@
+{
+  "split": "all",
+  "k": 10,
+  "catalog_candidates": 22780,
+  "checkpoint_sha256": "ff4652aa4a83ac4c0fc5ccb54e643fe9363b648c91675e54b6c9d391572fd2d2",
+  "label_source": "automatic pseudo-labels from the project's semantic dataset",
+  "note": "Precision@K, Recall@K and NDCG@K are auxiliary diagnostics only. They do not establish linguistic correctness.",
+  "queries": [
+    {
+      "query": "water",
+      "split": "all",
+      "k": 10,
+      "pool_size": 22780,
+      "precision_at_k": 0.9,
+      "recall_at_k": 0.007103393843725336,
+      "ndcg_at_k": 0.9337457765456111,
+      "total_relevant": 1267,
+      "mean_graded_relevance_at_k": 0.9,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+3D07",
+          "symbol": "㴇",
+          "split": "val",
+          "score": 0.9994896650314331,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+3D58",
+          "symbol": "㵘",
+          "split": "train",
+          "score": 0.9978375434875488,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+6DFC",
+          "symbol": "淼",
+          "split": "train",
+          "score": 0.9925469756126404,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+24073",
+          "symbol": "𤁳",
+          "split": "train",
+          "score": 0.9918732047080994,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+7014",
+          "symbol": "瀔",
+          "split": "train",
+          "score": 0.990513026714325,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+3D72",
+          "symbol": "㵲",
+          "split": "test",
+          "score": 0.9882971048355103,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+3CFA",
+          "symbol": "㳺",
+          "split": "train",
+          "score": 0.9879733324050903,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+3CE8",
+          "symbol": "㳨",
+          "split": "train",
+          "score": 0.9874274134635925,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+4484",
+          "symbol": "䒄",
+          "split": "val",
+          "score": 0.9865279197692871,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+6E86",
+          "symbol": "溆",
+          "split": "train",
+          "score": 0.9844771027565002,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    },
+    {
+      "query": "water, nature",
+      "split": "all",
+      "k": 10,
+      "pool_size": 22780,
+      "precision_at_k": 0.8,
+      "recall_at_k": 0.018140589569160998,
+      "ndcg_at_k": 0.8741850141999514,
+      "total_relevant": 441,
+      "mean_graded_relevance_at_k": 0.85,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+4583",
+          "symbol": "䖃",
+          "split": "train",
+          "score": 0.9855358004570007,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+4C9C",
+          "symbol": "䲜",
+          "split": "train",
+          "score": 0.923668771982193,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+6E11",
+          "symbol": "渑",
+          "split": "train",
+          "score": 0.9195135235786438,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+3D43",
+          "symbol": "㵃",
+          "split": "train",
+          "score": 0.9068905115127563,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+9719",
+          "symbol": "霙",
+          "split": "val",
+          "score": 0.8970086872577667,
+          "strict_relevant": false,
+          "graded_relevance": 0.0,
+          "requested_label_values": {
+            "water": 0,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+9E11",
+          "symbol": "鸑",
+          "split": "train",
+          "score": 0.8887701332569122,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+3CE7",
+          "symbol": "㳧",
+          "split": "train",
+          "score": 0.8817939162254333,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+6F09",
+          "symbol": "漉",
+          "split": "train",
+          "score": 0.8622618317604065,
+          "strict_relevant": false,
+          "graded_relevance": 0.5,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 0
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+6D5C",
+          "symbol": "浜",
+          "split": "train",
+          "score": 0.8479508459568024,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+5009",
+          "symbol": "倉",
+          "split": "train",
+          "score": 0.8472132384777069,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    },
+    {
+      "query": "water, nature, movement",
+      "split": "all",
+      "k": 10,
+      "pool_size": 22780,
+      "precision_at_k": 0.8,
+      "recall_at_k": 0.04145077720207254,
+      "ndcg_at_k": 0.9464137068162138,
+      "total_relevant": 193,
+      "mean_graded_relevance_at_k": 0.9333333333333332,
+      "top_k": [
+        {
+          "rank": 1,
+          "character_id": "U+4583",
+          "symbol": "䖃",
+          "split": "train",
+          "score": 0.9882715145746866,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 2,
+          "character_id": "U+5009",
+          "symbol": "倉",
+          "split": "train",
+          "score": 0.8827630678812662,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 3,
+          "character_id": "U+3D43",
+          "symbol": "㵃",
+          "split": "train",
+          "score": 0.8165474931399027,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 4,
+          "character_id": "U+5DDB",
+          "symbol": "巛",
+          "split": "train",
+          "score": 0.8069624304771423,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 5,
+          "character_id": "U+3CCB",
+          "symbol": "㳋",
+          "split": "train",
+          "score": 0.8047001560529073,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 6,
+          "character_id": "U+6E86",
+          "symbol": "溆",
+          "split": "train",
+          "score": 0.7983750104904175,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 7,
+          "character_id": "U+6E7E",
+          "symbol": "湾",
+          "split": "train",
+          "score": 0.7819962302843729,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 8,
+          "character_id": "U+24073",
+          "symbol": "𤁳",
+          "split": "train",
+          "score": 0.7813411752382914,
+          "strict_relevant": true,
+          "graded_relevance": 1.0,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 1
+          }
+        },
+        {
+          "rank": 9,
+          "character_id": "U+6E6B",
+          "symbol": "湫",
+          "split": "train",
+          "score": 0.773715615272522,
+          "strict_relevant": false,
+          "graded_relevance": 0.6666666666666666,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 0
+          }
+        },
+        {
+          "rank": 10,
+          "character_id": "U+81EF",
+          "symbol": "臯",
+          "split": "train",
+          "score": 0.7726265788078308,
+          "strict_relevant": false,
+          "graded_relevance": 0.6666666666666666,
+          "requested_label_values": {
+            "water": 1,
+            "nature": 1,
+            "movement": 0
+          }
+        }
+      ],
+      "relevance_definition": "strict binary = all requested categories positive; NDCG graded = fraction of requested categories positive"
+    }
+  ]
+}
