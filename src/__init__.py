@@ -23,6 +23,7 @@ from .model import (
     collapse_edge_type,
     collapse_metadata,
 )
+from .predictor import PredictionResult, Predictor
 
 __all__ = [
     "CATEGORIES",
@@ -33,6 +34,8 @@ __all__ = [
     "IDS_OPERATORS",
     "NODE_TYPES",
     "OPERATOR_RELATIONS",
+    "PredictionResult",
+    "Predictor",
     "UNK_TOKEN",
     "build_graph_vocabs",
     "build_vocab",

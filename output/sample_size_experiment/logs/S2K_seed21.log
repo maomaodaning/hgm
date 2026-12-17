@@ -1,0 +1,72 @@
+C:\Users\Redmi\source\repos\HGM\venv\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Device: cpu
+Experiment: sample_size | run: S2K_seed21
+Requested unique characters: 2000
+Epochs: 30
+Loading full training split...
+Training graphs: 2158
+Training characters: 2000
+Max IDS alternatives per character: 3
+Validation graphs: 2472
+Test graphs: 2459
+Components: 9939
+Operators: 13
+Layers: 2 | Relation mode: collapsed | Pooling: sum
+Collapsed edge types: [('component', 'rev_child', 'operator'), ('operator', 'child', 'component'), ('operator', 'child', 'operator'), ('operator', 'rev_child', 'operator')]
+Epoch 01 | Train Loss: 0.3405 | Val Loss: 0.3160 | Val Macro F1: 0.1837 | Val Micro F1: 0.3003 | Threshold: 0.10
+  --> Best checkpoint saved (Validation Macro-F1: 0.1837)
+Epoch 02 | Train Loss: 0.2910 | Val Loss: 0.3110 | Val Macro F1: 0.1972 | Val Micro F1: 0.3199 | Threshold: 0.10
+  --> Best checkpoint saved (Validation Macro-F1: 0.1972)
+Epoch 03 | Train Loss: 0.2769 | Val Loss: 0.3044 | Val Macro F1: 0.2505 | Val Micro F1: 0.3377 | Threshold: 0.10
+  --> Best checkpoint saved (Validation Macro-F1: 0.2505)
+Epoch 04 | Train Loss: 0.2654 | Val Loss: 0.3022 | Val Macro F1: 0.2729 | Val Micro F1: 0.3541 | Threshold: 0.10
+  --> Best checkpoint saved (Validation Macro-F1: 0.2729)
+Epoch 05 | Train Loss: 0.2549 | Val Loss: 0.2953 | Val Macro F1: 0.2770 | Val Micro F1: 0.3857 | Threshold: 0.15
+  --> Best checkpoint saved (Validation Macro-F1: 0.2770)
+Epoch 06 | Train Loss: 0.2426 | Val Loss: 0.2951 | Val Macro F1: 0.2967 | Val Micro F1: 0.3908 | Threshold: 0.15
+  --> Best checkpoint saved (Validation Macro-F1: 0.2967)
+Epoch 07 | Train Loss: 0.2325 | Val Loss: 0.2956 | Val Macro F1: 0.3042 | Val Micro F1: 0.3946 | Threshold: 0.20
+  --> Best checkpoint saved (Validation Macro-F1: 0.3042)
+Epoch 08 | Train Loss: 0.2244 | Val Loss: 0.3012 | Val Macro F1: 0.3140 | Val Micro F1: 0.4013 | Threshold: 0.15
+  --> Best checkpoint saved (Validation Macro-F1: 0.3140)
+Epoch 09 | Train Loss: 0.2155 | Val Loss: 0.3066 | Val Macro F1: 0.3060 | Val Micro F1: 0.3957 | Threshold: 0.15
+Epoch 10 | Train Loss: 0.2048 | Val Loss: 0.3161 | Val Macro F1: 0.3071 | Val Micro F1: 0.3991 | Threshold: 0.15
+Epoch 11 | Train Loss: 0.1956 | Val Loss: 0.3177 | Val Macro F1: 0.3131 | Val Micro F1: 0.3864 | Threshold: 0.20
+Epoch 12 | Train Loss: 0.1870 | Val Loss: 0.3301 | Val Macro F1: 0.3088 | Val Micro F1: 0.3844 | Threshold: 0.15
+Epoch 13 | Train Loss: 0.1769 | Val Loss: 0.3423 | Val Macro F1: 0.3064 | Val Micro F1: 0.3815 | Threshold: 0.20
+Epoch 14 | Train Loss: 0.1665 | Val Loss: 0.3562 | Val Macro F1: 0.3005 | Val Micro F1: 0.3645 | Threshold: 0.15
+Epoch 15 | Train Loss: 0.1567 | Val Loss: 0.3714 | Val Macro F1: 0.2958 | Val Micro F1: 0.3673 | Threshold: 0.15
+Epoch 16 | Train Loss: 0.1473 | Val Loss: 0.3828 | Val Macro F1: 0.2980 | Val Micro F1: 0.3662 | Threshold: 0.15
+Epoch 17 | Train Loss: 0.1400 | Val Loss: 0.4018 | Val Macro F1: 0.2868 | Val Micro F1: 0.3604 | Threshold: 0.15
+Epoch 18 | Train Loss: 0.1310 | Val Loss: 0.4238 | Val Macro F1: 0.2885 | Val Micro F1: 0.3489 | Threshold: 0.10
+Epoch 19 | Train Loss: 0.1231 | Val Loss: 0.4393 | Val Macro F1: 0.2851 | Val Micro F1: 0.3479 | Threshold: 0.10
+Epoch 20 | Train Loss: 0.1155 | Val Loss: 0.4747 | Val Macro F1: 0.2832 | Val Micro F1: 0.3481 | Threshold: 0.15
+Epoch 21 | Train Loss: 0.1075 | Val Loss: 0.4848 | Val Macro F1: 0.2818 | Val Micro F1: 0.3435 | Threshold: 0.10
+Epoch 22 | Train Loss: 0.1007 | Val Loss: 0.5060 | Val Macro F1: 0.2827 | Val Micro F1: 0.3477 | Threshold: 0.15
+Epoch 23 | Train Loss: 0.0927 | Val Loss: 0.5312 | Val Macro F1: 0.2758 | Val Micro F1: 0.3302 | Threshold: 0.10
+Epoch 24 | Train Loss: 0.0884 | Val Loss: 0.5676 | Val Macro F1: 0.2737 | Val Micro F1: 0.3437 | Threshold: 0.10
+Epoch 25 | Train Loss: 0.0808 | Val Loss: 0.5935 | Val Macro F1: 0.2721 | Val Micro F1: 0.3334 | Threshold: 0.10
+Epoch 26 | Train Loss: 0.0760 | Val Loss: 0.6193 | Val Macro F1: 0.2732 | Val Micro F1: 0.3381 | Threshold: 0.10
+Epoch 27 | Train Loss: 0.0713 | Val Loss: 0.6382 | Val Macro F1: 0.2768 | Val Micro F1: 0.3420 | Threshold: 0.10
+Epoch 28 | Train Loss: 0.0667 | Val Loss: 0.6732 | Val Macro F1: 0.2714 | Val Micro F1: 0.3319 | Threshold: 0.10
+Epoch 29 | Train Loss: 0.0618 | Val Loss: 0.6979 | Val Macro F1: 0.2696 | Val Micro F1: 0.3337 | Threshold: 0.10
+Epoch 30 | Train Loss: 0.0570 | Val Loss: 0.7117 | Val Macro F1: 0.2681 | Val Micro F1: 0.3264 | Threshold: 0.10
+
+Training completed. Loading best checkpoint...
+
+Final character-level test results:
+{
+  "size_label": "S2K",
+  "seed": 21,
+  "best_epoch": 8,
+  "best_validation_macro_f1": 0.31396530914272613,
+  "selected_threshold": 0.15000000000000002,
+  "test_loss": 0.2975752651691437,
+  "macro_f1": 0.3178787412853173,
+  "micro_f1": 0.3958847736625514,
+  "macro_precision": 0.28155958611209186,
+  "macro_recall": 0.4243422696506089
+}
+Metrics saved to: C:\Users\Redmi\source\repos\HGM\output\sample_size_experiment\metrics\S2K_seed21.json
+Checkpoint saved to: C:\Users\Redmi\source\repos\HGM\output\sample_size_experiment\checkpoints\S2K_seed21_best_model.pt

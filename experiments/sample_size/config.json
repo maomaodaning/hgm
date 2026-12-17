@@ -1,0 +1,51 @@
+{
+  "experiment": "sample_size",
+  "description": "Effect of training-set size (unique characters) on HGM quality, using the final E6/E7 configuration.",
+  "subset_order_seed": 20240601,
+  "sizes": [
+    { "label": "S2K", "characters": 2000 },
+    { "label": "S5K", "characters": 5000 },
+    { "label": "S10K", "characters": 10000 },
+    { "label": "FULL", "characters": null }
+  ],
+  "training_seeds": [42, 7, 21],
+  "data": {
+    "data_dir": "output/semantic_dataset",
+    "vocab_path": "output/graph_dataset/vocab.json"
+  },
+  "output_dir": "output/sample_size_experiment",
+  "training": {
+    "batch_size": 64,
+    "hidden_dim": 128,
+    "num_classes": 20,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "pooling": "sum",
+    "relation_mode": "collapsed",
+    "feature_mode": "none",
+    "aggregation": "mean_logits",
+    "graph_weighting": "1 / number_of_train_graphs_for_character",
+    "thresholds": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9
+    ]
+  }
+}
